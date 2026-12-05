@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-type="software" data-motion data-radius="sharp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Hinz, junior developer</title>
+<meta name="description" content="Bruno Hinz Cristiani, junior developer in Paraná, Brazil: web interfaces, dashboards and Python APIs. Projects, services and contact.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#07080f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bruno Hinz, junior developer">
+<meta property="og:description" content="Web interfaces, dashboards and the Python APIs behind them. Open to remote junior roles and freelance work.">
+<meta property="og:url" content="https://brunohinz.github.io/">
+<meta property="og:image" content="https://brunohinz.github.io/share.jpg">
+<meta name="twitter:image" content="https://brunohinz.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080f'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ff2fd1'%3EBH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jetbrains-mono@1.0.6/css/jetbrains-mono.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<script>
+(function(){var l;try{l=localStorage.getItem('bh-lang')}catch(e){}
+if(l!=='en'&&l!=='pt'){l=/^pt/i.test(navigator.language||'')?'pt':'en'}
+var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='pt'?'pt-BR':'en';})();
+</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+/* VOICE  a rain-soaked night-city poster: loud signage, calm reading text
+   COLOUR night #07080f, magenta #ff2fd1 leads, cyan #22e8ff supports, amber #ffc23d for depth (no violet); text #eef3ff, muted #a3adc8, panels #0e1020
+   TYPE   Michroma for the name, section titles and nav; Schibsted Grotesk for text + JetBrains Mono for figures and labels (JetBrains Mono only inside the ASCII screens)
+   SCREENS hero 1 · about 1 · projects 1 · systems 1 · tools 1 · services 1 · experience 1 · contact+footer 1 (phones: --hm) */
+:root{color-scheme:dark;--bg:#07080f;--panel:#07080f;--edge:#26304f;--ink:#eef3ff;--mut:#a3adc8;--mag:#ff2fd1;--cy:#22e8ff;--amb:#ffc23d;--core:#ffe6f9;
+  --ease:cubic-bezier(.2,.8,.2,1);--action:var(--mag);--action-ink:#fff;--card:var(--panel);--line-strong:var(--edge);--r-btn:0;--s-2:8px;
+  --nav:64px;--g:48px;--padt:120px;--padb:48px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:0;scroll-behavior:auto;background:var(--bg);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+[data-lang=en] [lang=pt-BR],[data-lang=pt] [lang=en]{display:none!important}
+a{color:var(--cy);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.skip{position:absolute;left:0;top:-80px;z-index:50;background:var(--bg);color:#fff;padding:12px 16px;border:2px solid var(--cy);text-decoration:none}
+.skip:focus{top:8px}
+.wrap{width:min(1200px,calc(100% - 2 * var(--g)));margin-inline:auto;position:relative;z-index:1}
+main>section,footer.closing{position:relative;min-height:calc(var(--h,1) * 100svh);padding:var(--padt) 0 var(--padb)}
+h2{font:400 2.25rem/1.2 "Michroma","Schibsted Grotesk",sans-serif;letter-spacing:0;margin:0 0 16px;color:var(--core);text-shadow:0 0 2px #fff,0 0 10px var(--mag),0 0 26px rgba(255,47,209,.6)}
+h3{font:600 1.4375rem/1.25 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+.lede{color:var(--mut);margin:0 0 28px;max-width:62ch}
+.hud{position:relative;border:1px solid var(--edge);--k:var(--mag);background:linear-gradient(var(--k),var(--k)) 0 0/16px 2px no-repeat,linear-gradient(var(--k),var(--k)) 0 0/2px 16px no-repeat,linear-gradient(var(--k),var(--k)) 100% 0/16px 2px no-repeat,linear-gradient(var(--k),var(--k)) 100% 0/2px 16px no-repeat,linear-gradient(var(--k),var(--k)) 0 100%/16px 2px no-repeat,linear-gradient(var(--k),var(--k)) 0 100%/2px 16px no-repeat,linear-gradient(var(--k),var(--k)) 100% 100%/16px 2px no-repeat,linear-gradient(var(--k),var(--k)) 100% 100%/2px 16px no-repeat,var(--panel)}
+.hud.c{--k:var(--cy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1.5px solid var(--mag);color:#fff;background:rgba(255,47,209,.1);text-decoration:none;font:500 1rem/1.2 "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:0 0 14px rgba(255,47,209,.35),inset 0 0 12px rgba(255,47,209,.18);text-shadow:0 0 8px rgba(255,47,209,.8)}
+.btn:hover{background:rgba(255,47,209,.24)}
+.btn.c{border-color:var(--cy);background:rgba(34,232,255,.07);box-shadow:0 0 14px rgba(34,232,255,.3),inset 0 0 12px rgba(34,232,255,.15);text-shadow:0 0 8px rgba(34,232,255,.8)}
+.btn.c:hover{background:rgba(34,232,255,.2)}
+.lk{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:1023px){:root{--padt:112px}}
+@media(min-width:700px) and (max-width:1023px){:root{--g:64px}}
+@media(max-width:639px){:root{--g:20px;--padt:96px}main>section,footer.closing{height:auto;min-height:calc(var(--hm,1) * 100lvh)}.hero{min-height:100svh!important}.hero>.wrap{min-height:calc(100svh - 112px)}#cp{width:100%}h2{font-size:1.5rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:color,background-color,border-color,opacity,box-shadow,text-shadow,visibility!important;transition-duration:.2s!important}}
+@media (prefers-reduced-transparency:reduce){.nav::before{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media (prefers-contrast:more){.nav::before{background:var(--bg)!important;backdrop-filter:none!important}.nav{border-bottom:2px solid var(--ink)}.nav::after{display:none}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;height:var(--nav)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(7,8,15,.66);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;background:linear-gradient(rgba(7,8,15,.55),rgba(7,8,15,0));opacity:0;transition:opacity .25s ease}
+.nav.scrolled::after{opacity:1}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:100%}
+.mark{font:400 1.25rem/1 "Michroma","Schibsted Grotesk",sans-serif;color:var(--core);text-decoration:none;text-shadow:0 0 8px var(--mag),0 0 18px var(--mag);min-height:44px;display:inline-flex;align-items:center}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{color:var(--ink);text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:1rem}
+.links a:hover,.links a[aria-current=true]{color:var(--cy);text-shadow:0 0 10px rgba(34,232,255,.8)}
+.links a[aria-current=true]{box-shadow:inset 0 -2px var(--cy)}
+.lang{display:flex;border:1px solid var(--edge)}
+.lang button{font:500 0.875rem "JetBrains Mono",ui-monospace,monospace;background:none;border:0;color:var(--mut);min-width:46px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{color:#fff;background:rgba(255,47,209,.2);box-shadow:inset 0 -2px var(--mag)}
+.menu-btn{display:none}
+@media(max-width:900px){
+  .menu-btn{display:inline-flex;align-items:center;margin-left:auto}
+  .links{display:flex;position:fixed;inset:var(--nav) 0 0;flex-direction:column;gap:0;margin:0;padding:24px var(--g);background:var(--bg);overflow:auto;
+    visibility:hidden;opacity:0;transform:translateY(-10px);transform-origin:top center;
+    transition:opacity .2s cubic-bezier(.4,0,1,1),transform .2s cubic-bezier(.4,0,1,1),visibility 0s linear .2s}
+  .nav.open .links{visibility:visible;opacity:1;transform:none;transition:opacity .3s cubic-bezier(.32,.72,0,1),transform .3s cubic-bezier(.32,.72,0,1),visibility 0s}
+  .links a{opacity:0;transform:translateY(-6px);transition:opacity .15s ease,transform .15s ease,color .15s ease}
+  .nav.open .links a{opacity:1;transform:none;transition:opacity .28s cubic-bezier(.32,.72,0,1) calc(var(--i,0) * 35ms),transform .28s cubic-bezier(.32,.72,0,1) calc(var(--i,0) * 35ms),color .15s ease}
+  .links a{font:400 1.5rem/1.2 "Michroma","Schibsted Grotesk",sans-serif;min-height:64px;border-bottom:1px solid var(--edge)}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:var(--padt) 0 64px;overflow:hidden;background:var(--bg)}
+.hero canvas{position:absolute;left:0;top:var(--nav);width:100%;height:calc(100% - var(--nav));display:block;z-index:0;background:url(assets/city.svg) 50% 100%/cover no-repeat}
+.hero>.wrap{min-height:calc(100svh - var(--padt) - 64px);position:relative}
+.hero-text{text-align:center}
+.hero h1{margin:0;font:400 clamp(2.75rem,6.4vw,5.5rem)/1.05 "Michroma","Schibsted Grotesk",sans-serif;color:var(--core);letter-spacing:-.01em;text-shadow:0 0 2px #fff,0 0 10px var(--mag),0 0 24px var(--mag),0 0 52px rgba(255,47,209,.55)}
+.hero h1 .role{display:block;margin-top:16px;font-size:clamp(1rem,1.7vw,1.375rem);letter-spacing:.04em;color:#dffcff;text-shadow:0 0 8px var(--cy),0 0 22px var(--cy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero__lead{margin:18px auto 0;max-width:52ch;font-size:1.125rem;line-height:1.5;color:#fff;text-shadow:0 1px 3px #000,0 0 18px #000}
+.hero .lk{justify-content:center;margin-top:22px}
+.pause{position:absolute;right:0;bottom:0;min-width:44px;min-height:44px;padding:0 14px;font:500 0.875rem "JetBrains Mono",ui-monospace,monospace;color:var(--ink);background:rgba(6,7,15,.8);border:1px solid #2f3a62;cursor:pointer}
+@media(max-width:639px){.hero{padding:88px 0 24px}.hero h1{font-size:2.5rem}.hero h1 .name{display:block}.hero__lead{font-size:1rem}.hero .lk{flex-direction:column}.hero .lk .btn{width:100%}}
+
+/* about */
+.ig{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.ig>div{grid-column:1/span 7}
+.ig>aside{grid-column:8/span 5}
+.lead{font-size:1.5rem;line-height:1.4;font-weight:500;letter-spacing:-.01em;margin:0 0 16px;max-width:32ch}
+.ig p{max-width:60ch}
+.open{color:#7ff3ff;text-shadow:0 0 12px rgba(34,232,255,.45);font-weight:600}
+.status{padding:24px 24px 20px}
+.clock{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+.clock b{font:500 1.875rem/1 "JetBrains Mono",ui-monospace,monospace;color:#dffcff;text-shadow:0 0 10px var(--cy)}
+.clock span{color:var(--mut);font-size:0.9375rem}
+.status dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px}
+.status dt{color:var(--mut);font-size:0.9375rem}
+.status dd{margin:0;text-wrap:pretty}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.t-stat{margin:0;font:500 2.75rem/1.1 "JetBrains Mono",ui-monospace,monospace;color:var(--amb);text-shadow:none}
+.stats p:not(.t-stat){margin:8px 0 0;color:var(--mut)}
+@media(max-width:1023px){.ig>div,.ig>aside{grid-column:1/-1}}
+@media(max-width:639px){#about{--hm:2}.lead{font-size:1.25rem}.stats{grid-template-columns:minmax(0,1fr);gap:16px}.t-stat{font-size:2.25rem}.status dl{grid-template-columns:minmax(0,1fr);gap:0}.status dd{margin-bottom:10px}}
+
+/* project cards */
+.card{padding:24px clamp(16px,2.2vw,28px);display:flex;flex-direction:column}
+.card .sub{color:var(--mut);margin:0 0 12px;font-size:0.9375rem}
+.card p{margin:0 0 12px}
+.feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.feat>div:first-child{grid-column:1/span 7;display:flex;flex-direction:column}
+.feat>.scr{grid-column:8/span 5;margin:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.scr{container-type:inline-size;position:relative;overflow:hidden;background:#04050c;border:1px solid #232c4a;padding:14px 12px;margin:0 0 18px;box-shadow:inset 0 0 40px rgba(34,232,255,.07)}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.scr pre{margin:0 auto;width:max-content;font:400 clamp(7px,calc(100cqi / var(--cols) / .602),15px)/1.18 "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;color:#9ff6ff;text-shadow:0 0 6px rgba(34,232,255,.6)}
+.scr .inv{background:var(--mag);color:#14001a;text-shadow:none}
+.scr .dm{color:#8b93b3;text-shadow:none}
+.ls,.tl ul{margin:2px 0 14px;padding:0;list-style:none}
+.ls li,.tl ul li{position:relative;margin-bottom:5px}
+.ls li::before,.tl ul li::before{content:"";position:absolute;left:-14px;top:.62em;width:6px;height:6px;background:var(--mag)}
+.tl ul li::before{background:var(--amb)}
+.tags{margin:auto 0 16px;padding-top:6px;font-size:0.9375rem;color:#bff8ff}
+@media(max-width:1023px){.feat>div:first-child,.feat>.scr{grid-column:1/-1}.feat>.scr{order:-1}}
+.more{margin:2px 0 14px}
+.more summary{cursor:pointer;color:var(--cy);font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:8px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s ease}
+.more[open] summary::before{transform:rotate(45deg)}
+.more .ls{margin:6px 0 0 14px}
+@media(max-width:639px){#systems,#tools{--hm:2}.pair{grid-template-columns:minmax(0,1fr)}#projects .ls,#projects .lede{display:none}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.svc article{padding:22px 22px 24px;display:block}
+.svc .ics{display:flex;gap:10px;margin:0 0 14px}
+.svc .ics img{height:32px;width:auto}
+.svc p{margin:0}
+.svc .ex{margin-top:10px;color:var(--mut);font-size:0.9375rem}
+.svc-cta{margin-top:32px}
+.svc-cta p{margin:0 0 18px;max-width:62ch}
+@media(max-width:1023px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:639px){#services{--hm:2}.svc{grid-template-columns:minmax(0,1fr)}}
+
+/* experience */
+.xp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.tl{grid-column:1/span 7;list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:-26px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--mag),var(--amb) 60%,var(--cy));box-shadow:0 0 10px rgba(255,47,209,.6)}
+.tl>li{position:relative;padding-bottom:28px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--cy);box-shadow:0 0 10px var(--cy)}
+.tl>li:first-child::before{background:var(--mag);border-color:#ffd0f3;box-shadow:0 0 14px var(--mag)}
+.tl time{color:#9ff6ff;font:500 0.875rem/1.6 "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em}
+.tl h3{margin:2px 0 0}
+.tl .m{color:var(--mut);margin:0 0 6px;font-size:0.9375rem}
+.tl p{margin:0;max-width:62ch}
+.aw{color:#fff1cf}
+.now-tag{display:inline-block;margin-left:10px;font-size:0.8125rem;padding:1px 8px;border:1px solid var(--mag);color:#ffd0f3;vertical-align:3px}
+.stk{grid-column:8/span 5}
+.stk h3{margin:0 0 14px}
+.stk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stk li{display:flex;align-items:center;gap:10px;font-size:0.9375rem;min-height:44px;padding:6px 10px;border:1px solid #232c4a;background:#0a0c18}
+.stk li img{width:auto;height:20px}
+.stk li img.ic-wide{height:14px}
+@media(max-width:1023px){.tl,.stk{grid-column:1/-1}.stk ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.stk li{font-size:0.875rem;padding:6px 8px;gap:6px}}
+@media(max-width:639px){.tl::before{left:-13px}.tl>li::before{left:-18px;width:12px;height:12px}#experience{--hm:2}.stk ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stk li{font-size:0.9375rem;padding:6px 10px;gap:10px}}
+
+/* contact + footer */
+footer.closing{display:flex;flex-direction:column}
+footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ct article{padding:24px 26px;display:flex;flex-direction:column}
+.ct p{margin:0 0 18px;max-width:52ch}
+.ct .lk{margin-top:auto}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.mail code{font:500 1.375rem "JetBrains Mono",ui-monospace,monospace;color:#fff;overflow-wrap:anywhere}
+.mail .ok{color:#7ff3ff;font-size:0.9375rem}
+.legal{color:var(--mut);font-size:0.9375rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-top:20px;border-top:1px solid var(--edge)}
+.legal nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.legal a{display:inline-flex;align-items:center;min-height:44px}
+.legal p{margin:0;display:flex;align-items:center;min-height:44px}
+@media(max-width:780px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:639px){footer.closing{--hm:2}.mail code{font-size:1.1875rem}}
+</style>
+</head>
+<body>
+<!-- deal: kind software (personal portfolio, kept neon on request) · palette: the client's own neon (magenta, cyan, amber) on night · type Michroma titles + Schibsted Grotesk text + JetBrains Mono (user pick) · hero: statement-sign over the city scene · effect: canvas rain (pause button) · moment: counter-rolls (about) · nav-cards style bar, footer-dark close -->
+<header class="nav">
+  <div class="wrap">
+    <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="pt-BR">Pular para o conteúdo</span></a>
+    <a class="mark" href="#top" aria-label="Bruno Hinz, top of page">BH</a>
+    <button class="menu-btn btn c" type="button" aria-expanded="false" aria-controls="sections"><span lang="en">Menu</span><span lang="pt-BR">Menu</span></button>
+    <nav class="links" id="sections" aria-label="Sections">
+      <a href="#projects" style="--i:0"><span lang="en">Projects</span><span lang="pt-BR">Projetos</span></a>
+      <a href="#services" style="--i:1"><span lang="en">Services</span><span lang="pt-BR">Serviços</span></a>
+      <a href="#experience" style="--i:2"><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></a>
+      <a href="#contact" style="--i:3"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-l="en" aria-pressed="true">EN</button>
+      <button type="button" data-l="pt" aria-pressed="false">PT</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" data-enter aria-labelledby="nm" style="--h:1;--hm:1">
+    <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-text">
+      <h1 id="nm" data-enter-whole><span class="name">BRUNO</span> <span class="name">HINZ</span><span class="sr">, </span><span class="role"><span lang="en">junior developer</span><span lang="pt-BR">desenvolvedor júnior</span></span></h1>
+      <p class="hero__lead" lang="en">Web interfaces, dashboards and the Python APIs behind them. IT intern since 2026 in Paraná, Brazil, open to remote roles and freelance work.</p>
+      <p class="hero__lead" lang="pt-BR">Interfaces web, dashboards e as APIs em Python por trás deles. Estagiário de TI desde 2026 no Paraná, aberto a vagas remotas e projetos freelance.</p>
+      <div class="lk">
+        <a class="btn" lang="en" href="mailto:brunohinzcristiani@gmail.com">Email me</a>
+        <a class="btn" lang="pt-BR" href="mailto:brunohinzcristiani@gmail.com">Mandar e-mail</a>
+        <a class="btn c" href="#projects"><span lang="en">See the projects</span><span lang="pt-BR">Ver os projetos</span></a>
+      </div>
+      <button class="pause" type="button" id="rainBtn"><span lang="en">Pause rain</span><span lang="pt-BR">Pausar chuva</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2><span lang="en">About me</span><span lang="pt-BR">Sobre mim</span></h2>
+    <div class="ig">
+      <div>
+        <p class="lead" lang="en">I build the screens people work in all day, and the scripts that keep their numbers right.</p>
+        <p class="lead" lang="pt-BR">Faço as telas em que as pessoas trabalham o dia inteiro, e os scripts que mantêm os números certos.</p>
+        <p lang="en">I spent a year negotiating payment agreements before I wrote code for a living, so I know what an operator needs from a dashboard at 5 pm on the last day of the month. In my own time I build operating systems with interfaces drawn in characters and neon.</p>
+        <p lang="pt-BR">Passei um ano negociando acordos de pagamento antes de programar profissionalmente, então sei o que um operador precisa de um dashboard às 17h do último dia do mês. No tempo livre crio sistemas operacionais com interfaces desenhadas em caracteres e neon.</p>
+        <p class="open" lang="en">Open to junior developer roles and freelance projects, remote preferred.</p>
+        <p class="open" lang="pt-BR">Disponível para vagas de desenvolvedor júnior e projetos freelance, de preferência remotos.</p>
+      </div>
+      <aside class="hud c status" aria-label="Quick facts">
+        <p class="clock"><b class="now">--:--</b><span><span lang="en">in Piraquara, Brazil (UTC−3)</span><span lang="pt-BR">em Piraquara, Brasil (UTC−3)</span></span></p>
+        <dl>
+          <dt lang="en">Study</dt><dt lang="pt-BR">Formação</dt>
+          <dd lang="en">Information Systems, PUCPR, 2025 to 2028</dd><dd lang="pt-BR">Sistemas de Informação, PUCPR, 2025 a 2028</dd>
+          <dt lang="en">Languages</dt><dt lang="pt-BR">Idiomas</dt>
+          <dd lang="en">Portuguese, English (fluent), Italian (basic)</dd><dd lang="pt-BR">Português, inglês (fluente), italiano (básico)</dd>
+          <dt lang="en">Citizenship</dt><dt lang="pt-BR">Cidadania</dt>
+          <dd lang="en">Italian (EU passport)</dd><dd lang="pt-BR">Italiana (passaporte UE)</dd>
+          <dt lang="en">Interviews</dt><dt lang="pt-BR">Entrevistas</dt>
+          <dd lang="en">In English or Portuguese</dd><dd lang="pt-BR">Em português ou inglês</dd>
+        </dl>
+      </aside>
+    </div>
+    <div class="stats" data-moment="counter-rolls">
+      <div><p class="t-stat">5</p><p lang="en">public projects on GitHub</p><p lang="pt-BR">projetos públicos no GitHub</p></div>
+      <div><p class="t-stat">8</p><p lang="en">ASCII effects in the NeonOS engine</p><p lang="pt-BR">efeitos ASCII no motor do NeonOS</p></div>
+      <div><p class="t-stat">2</p><p lang="en">course projects ranked first at PUCPR</p><p lang="pt-BR">projetos de disciplina em 1º lugar na PUCPR</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2><span lang="en">Projects</span><span lang="pt-BR">Projetos</span></h2>
+    <p class="lede" lang="en">A dashboard for the work I did before code: payment agreements, due dates and the month's target.</p>
+    <p class="lede" lang="pt-BR">Um dashboard para o trabalho que eu fazia antes de programar: acordos, vencimentos e a meta do mês.</p>
+    <article class="feat">
+      <div>
+        <h3>Carteira de Acordos</h3>
+        <p class="sub" lang="en">Payment agreements dashboard</p>
+        <p class="sub" lang="pt-BR">Dashboard de acordos financeiros</p>
+        <p lang="en">Tracks agreements from creation to payment. Plain HTML, CSS and JavaScript with no back-end: the data stays in the browser.</p>
+        <p lang="pt-BR">Acompanha acordos da geração ao pagamento. HTML, CSS e JavaScript puros, sem back-end: os dados ficam no navegador.</p>
+        <ul class="ls" lang="en">
+          <li>Month indicators for generated, paid, open and overdue, each a shortcut to the filtered list</li>
+          <li>A monthly target that shows the daily pace needed to hit it</li>
+          <li>Search that ignores accents and reads 8.420,50 or 8420.50; the / key jumps to it</li>
+          <li>CSV export that opens straight in Excel, plus JSON backup with validation</li>
+        </ul>
+        <ul class="ls" lang="pt-BR">
+          <li>Indicadores do mês para gerado, pago, em aberto e atrasado, cada um com atalho para a lista filtrada</li>
+          <li>Meta mensal que mostra o ritmo diário necessário para bater</li>
+          <li>Busca que ignora acentos e entende 8.420,50 ou 8420.50; a tecla / leva até ela</li>
+          <li>Exportação em CSV que abre direto no Excel, mais backup em JSON com validação</li>
+        </ul>
+        <p class="tags">HTML · CSS · JavaScript · localStorage</p>
+        <div class="lk">
+          <a class="btn" href="https://brunohinz.github.io/carteira-acordos/"><span lang="en">Open the demo</span><span lang="pt-BR">Abrir a demo</span></a>
+          <a class="btn c" href="https://github.com/brunohinz/carteira-acordos"><span lang="en">Read the code</span><span lang="pt-BR">Ler o código</span></a>
+        </div>
+      </div>
+      <div data-ui class="scr" style="--cols:40" aria-hidden="true">
+<pre> Carteira de acordos         <span class="inv">1 atrasado</span>
+┌────────────┬────────────┬────────────┐
+│ gerado     │ pago       │ em aberto  │
+│ 26.606,65  │ 12.180,50  │ 34.747,00  │
+└────────────┴────────────┴────────────┘
+ meta  ███████<span class="dm">·················</span>  29%
+ <span class="dm">faltam 29.819,50 · ritmo 1.064,99/dia</span>
+
+ atrasados   2.210,35   <span class="dm">1 acordo</span>
+ pago no mês 12.180,50  <span class="dm">2 acordos</span>
+
+ / <span class="dm">buscar contrato, cliente ou valor</span>▌</pre>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="wrap">
+    <h2><span lang="en">Two systems of my own</span><span lang="pt-BR">Dois sistemas próprios</span></h2>
+    <div class="pair">
+      <article class="hud c card">
+        <div data-ui class="scr donut" style="--cols:40" aria-hidden="true">
+<pre> NeonOS · <span class="dm">tela de bloqueio</span>         <span class="inv">23:47</span>
+<span class="dz">                      $$@@@@
+                 #*!=!!**#$$@@$$
+               *!===:;~;!*#$$$$$#
+             ##*!;~-,,-:!*#$$$$$##
+            #$$#*;....~=*###$$$##*=
+           *$@@$#=-. ;!*########*!;
+           #$@$$$*=!!**######****=;
+           *##$###****##*#******!;
+           ;!**#*********!!*!!!=:
+           ;=;=!!!!!!!!*!!!!=;;~
+            ~;===!!!=====;;;:-
+              .-~:::::::~~,</span></pre>
+        </div>
+        <h3>NeonOS</h3>
+        <p class="sub" lang="en">An operating system with a cyberpunk interface</p>
+        <p class="sub" lang="pt-BR">Sistema operacional com interface cyberpunk</p>
+        <p lang="en">Debian 13 underneath. The interface is HTML, CSS and JavaScript, and a Python server connects it to Linux: shell, files, network, sound and apt.</p>
+        <p lang="pt-BR">Debian 13 por baixo. A interface é HTML, CSS e JavaScript, e um servidor em Python liga tudo ao Linux: shell, arquivos, rede, som e apt.</p>
+        <details class="more"><summary><span lang="en">More details</span><span lang="pt-BR">Mais detalhes</span></summary>
+          <ul class="ls" lang="en">
+            <li>An ASCII engine with digital rain, a 3D donut, neon fire and a city in the rain</li>
+            <li>A Docker script builds the bootable ISO</li>
+          </ul>
+          <ul class="ls" lang="pt-BR">
+            <li>Motor ASCII com chuva digital, donut 3D, fogo neon e cidade na chuva</li>
+            <li>Um script com Docker gera a ISO para dar boot</li>
+          </ul>
+        </details>
+        <p class="tags">JavaScript · Python · Debian · Docker</p>
+        <div class="lk"><a class="btn c" href="https://github.com/brunohinz/NeonOS"><span lang="en">Read the code</span><span lang="pt-BR">Ler o código</span></a></div>
+      </article>
+      <article class="hud card">
+        <div data-ui class="scr" style="--cols:40" aria-hidden="true">
+<pre> CharOS                        <span class="dm">wi-fi on</span>
+
+<span id="bigclk">     ▀▀▀▀██ ▀▀▀▀██    ██  ██ ▀▀▀▀██
+     ██▀▀▀▀   ▀▀██ ▀▀ ▀▀▀▀██     ██
+     ▀▀▀▀▀▀ ▀▀▀▀▀▀ ▀▀     ▀▀     ▀▀</span>
+
+ <span class="inv">início</span>  jogos  wi-fi  som  energia
+<span class="dm">────────────────────────────────────────</span>
+ <span class="dm">setas navegar · A abrir · B voltar</span>
+ <span class="dm">1 a 9 vai direto para uma seção</span></pre>
+        </div>
+        <h3>CharOS</h3>
+        <p class="sub" lang="en">A gaming system drawn in characters</p>
+        <p class="sub" lang="pt-BR">Sistema para jogos desenhado em caracteres</p>
+        <p lang="en">Bazzite brings the kernel, drivers, Steam and updates. CharOS swaps the desktop for a text-mode shell written in Rust with ratatui.</p>
+        <p lang="pt-BR">O Bazzite traz o kernel, os drivers, a Steam e as atualizações. O CharOS troca a área de trabalho por um shell em modo texto feito em Rust com ratatui.</p>
+        <details class="more"><summary><span lang="en">More details</span><span lang="pt-BR">Mais detalhes</span></summary>
+          <ul class="ls" lang="en">
+            <li>Menu, big clock, game library, Wi-Fi and sound in one binary, for keyboard or gamepad</li>
+            <li>GitHub Actions tests it, builds the image and publishes it to ghcr.io</li>
+          </ul>
+          <ul class="ls" lang="pt-BR">
+            <li>Menu, relógio grande, biblioteca de jogos, Wi-Fi e som num binário só, por teclado ou gamepad</li>
+            <li>O GitHub Actions testa, monta a imagem e publica no ghcr.io</li>
+          </ul>
+        </details>
+        <p class="tags">Rust · ratatui · Bazzite · GitHub Actions</p>
+        <div class="lk"><a class="btn c" href="https://github.com/brunohinz/CharOS"><span lang="en">Read the code</span><span lang="pt-BR">Ler o código</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <h2><span lang="en">Python tools</span><span lang="pt-BR">Ferramentas em Python</span></h2>
+    <div class="pair">
+      <article class="hud card">
+        <div data-ui class="scr" style="--cols:46" aria-hidden="true">
+<pre><span class="dm">$</span> curl "localhost:8000/tasks?overdue=true"
+[{"id": 1, "title": "Send contract",
+  "amount": "1200.00", "status": "open",
+  "due_date": "2026-11-15"}]
+
+<span class="dm">$</span> curl -X POST localhost:8000/tasks \
+    -d '{"title": "", "amount": -5}'
+<span class="inv">422 Unprocessable Entity</span></pre>
+        </div>
+        <h3>task-api-docker</h3>
+        <p class="sub" lang="en">A REST API with tests and Docker</p>
+        <p class="sub" lang="pt-BR">API REST com testes e Docker</p>
+        <p lang="en">Tasks or payment agreements over HTTP, built with FastAPI, SQLAlchemy 2 and SQLite and packaged with Docker Compose.</p>
+        <p lang="pt-BR">Tarefas ou acordos de pagamento via HTTP, com FastAPI, SQLAlchemy 2 e SQLite, empacotado com Docker Compose.</p>
+        <details class="more"><summary><span lang="en">More details</span><span lang="pt-BR">Mais detalhes</span></summary>
+          <ul class="ls" lang="en">
+            <li>Full CRUD with Pydantic validation: 422 with details, 404 when missing</li>
+            <li>Filters by status, overdue and text, with pagination and Swagger docs</li>
+          </ul>
+          <ul class="ls" lang="pt-BR">
+            <li>CRUD completo com validação Pydantic: 422 com detalhes, 404 quando não existe</li>
+            <li>Filtros por status, atraso e texto, com paginação e documentação Swagger</li>
+          </ul>
+        </details>
+        <p class="tags">FastAPI · SQLAlchemy · Docker · pytest</p>
+        <div class="lk"><a class="btn c" href="https://github.com/brunohinz/task-api-docker"><span lang="en">Read the code</span><span lang="pt-BR">Ler o código</span></a></div>
+      </article>
+      <article class="hud c card">
+        <div data-ui class="scr" style="--cols:48" aria-hidden="true">
+<pre><span class="dm">$</span> python -m extractor \
+    samples/sample_invoice.pdf -o invoices.xlsx
+[sample_invoice.pdf] 3 items, total=637.50 -&gt; <span class="inv">ok</span>
+Wrote invoices.xlsx
+
+<span class="dm">invoice   description               qty   amount</span>
+INV-0001  Website maintenance         2    300.0
+INV-0001  Python automation script    1    300.0</pre>
+        </div>
+        <h3>pdf-to-excel-extractor</h3>
+        <p class="sub" lang="en">Invoice PDFs to Excel, with the math checked</p>
+        <p class="sub" lang="pt-BR">Faturas em PDF para Excel, com as contas conferidas</p>
+        <p lang="en">A command-line tool that reads invoice PDFs, pulls out the header and line items, checks the math and writes Excel or CSV.</p>
+        <p lang="pt-BR">Uma ferramenta de linha de comando que lê faturas em PDF, extrai cabeçalho e itens, confere as contas e gera Excel ou CSV.</p>
+        <details class="more"><summary><span lang="en">More details</span><span lang="pt-BR">Mais detalhes</span></summary>
+          <ul class="ls" lang="en">
+            <li>Checks quantity × unit price on every line and the invoice total</li>
+            <li>One file or a whole folder; --strict fails the run for use in CI</li>
+          </ul>
+          <ul class="ls" lang="pt-BR">
+            <li>Confere quantidade × preço unitário em cada linha e o total da fatura</li>
+            <li>Um arquivo ou uma pasta inteira; --strict faz a execução falhar, útil em CI</li>
+          </ul>
+        </details>
+        <p class="tags">Python · pytest · reportlab · Docker</p>
+        <div class="lk"><a class="btn c" href="https://github.com/brunohinz/pdf-to-excel-extractor"><span lang="en">Read the code</span><span lang="pt-BR">Ler o código</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2><span lang="en">Services</span><span lang="pt-BR">Serviços</span></h2>
+    <p class="lede" lang="en">For businesses that need a website, a dashboard or less manual work. Remote, in English or Portuguese.</p>
+    <p class="lede" lang="pt-BR">Para negócios que precisam de um site, de um painel ou de menos trabalho manual. Remoto, em português ou inglês.</p>
+    <div class="svc">
+      <article class="hud card">
+        <p class="ics" aria-hidden="true"><img loading="lazy" src="assets/icons/html-5.svg" alt="" width="22" height="32"><img loading="lazy" src="assets/icons/javascript.svg" alt="" width="32" height="32"></p>
+        <h3><span lang="en">Websites for small businesses</span><span lang="pt-BR">Sites para pequenos negócios</span></h3>
+        <p lang="en">One fast page made for phones, with your services, hours, address and a clear way to reach you.</p>
+        <p lang="pt-BR">Uma página rápida, feita para o celular, com serviços, horários, endereço e um jeito claro de falar com você.</p>
+      </article>
+      <article class="hud c card">
+        <p class="ics" aria-hidden="true"><img loading="lazy" src="assets/icons/javascript.svg" alt="" width="32" height="32"><img loading="lazy" src="assets/icons/xlsx.svg" alt="" width="32" height="32"></p>
+        <h3><span lang="en">Dashboards and admin panels</span><span lang="pt-BR">Dashboards e painéis</span></h3>
+        <p lang="en">Swap the spreadsheet you update by hand for indicators, filters, search and Excel export.</p>
+        <p lang="pt-BR">Troque a planilha atualizada à mão por indicadores, filtros, busca e exportação para Excel.</p>
+        <p class="ex"><span lang="en">Like the</span><span lang="pt-BR">Como a</span> <a href="#projects">Carteira de Acordos</a></p>
+      </article>
+      <article class="hud c card">
+        <p class="ics" aria-hidden="true"><img loading="lazy" src="assets/icons/pdf.svg" alt="" width="32" height="32"><img loading="lazy" src="assets/icons/python.svg" alt="" width="32" height="32"><img loading="lazy" src="assets/icons/xlsx.svg" alt="" width="32" height="32"></p>
+        <h3><span lang="en">Automation and data extraction</span><span lang="pt-BR">Automação e extração de dados</span></h3>
+        <p lang="en">Scripts that read PDFs, fill spreadsheets and check the totals for you.</p>
+        <p lang="pt-BR">Scripts que leem PDFs, preenchem planilhas e conferem os totais por você.</p>
+        <p class="ex"><span lang="en">Like the</span><span lang="pt-BR">Como o</span> <a href="#tools">pdf-to-excel-extractor</a></p>
+      </article>
+      <article class="hud card">
+        <p class="ics" aria-hidden="true"><img loading="lazy" src="assets/icons/fastapi.svg" alt="" width="32" height="32"><img loading="lazy" src="assets/icons/docker.svg" alt="" width="32" height="23"></p>
+        <h3><span lang="en">APIs and back-end</span><span lang="pt-BR">APIs e back-end</span></h3>
+        <p lang="en">REST APIs in Python (FastAPI, Django) or Java (Spring Boot), with validation, tests and Docker.</p>
+        <p lang="pt-BR">APIs REST em Python (FastAPI, Django) ou Java (Spring Boot), com validação, testes e Docker.</p>
+        <p class="ex"><span lang="en">Like the</span><span lang="pt-BR">Como a</span> <a href="#tools">task-api-docker</a></p>
+      </article>
+    </div>
+    <div class="svc-cta">
+      <p lang="en">Email me what you need. I reply with scope, timeline and a quote, and you approve a prototype before the final build.</p>
+      <p lang="pt-BR">Me mande por e-mail o que precisa. Eu respondo com escopo, prazo e orçamento, e você aprova um protótipo antes da versão final.</p>
+      <a class="btn" lang="en" href="mailto:brunohinzcristiani@gmail.com?subject=Project%20quote">Ask for a quote</a>
+      <a class="btn" lang="pt-BR" href="mailto:brunohinzcristiani@gmail.com?subject=Pedido%20de%20or%C3%A7amento">Pedir orçamento</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></h2>
+    <div class="xp">
+      <ol class="tl">
+        <li>
+          <time><span lang="en">Oct 2026 – now</span><span lang="pt-BR">out 2026 – hoje</span></time>
+          <h3><span lang="en">IT intern</span><span lang="pt-BR">Estagiário de TI</span>, Bendertec Soluções em Aço</h3>
+          <p class="m"><span lang="en">São José dos Pinhais, Paraná, on site</span><span lang="pt-BR">São José dos Pinhais, Paraná, presencial</span></p>
+          <p lang="en">User support, infrastructure documentation and help building internal systems, with code testing and task automation, working directly with the teams that use them.</p>
+          <p lang="pt-BR">Suporte aos usuários, documentação da infraestrutura e apoio no desenvolvimento de sistemas internos, com testes de código e automação de tarefas, em contato direto com as áreas que usam os sistemas.</p>
+        </li>
+        <li>
+          <time><span lang="en">Aug 2025 – Aug 2026</span><span lang="pt-BR">ago 2025 – ago 2026</span></time>
+          <h3><span lang="en">Collections negotiator</span><span lang="pt-BR">Negociador de cobrança</span>, Bellinati Perez</h3>
+          <p class="m">Curitiba, Paraná</p>
+          <p lang="en">Payment agreements by phone and other channels, at high volume and against monthly targets.</p>
+          <p lang="pt-BR">Acordos de pagamento por telefone e outros canais, com alto volume e metas mensais.</p>
+        </li>
+        <li>
+          <time><span lang="en">Mar 2025 – Dec 2028</span><span lang="pt-BR">mar 2025 – dez 2028</span></time>
+          <h3><span lang="en">BSc in Information Systems</span><span lang="pt-BR">Bacharelado em Sistemas de Informação</span>, PUCPR</h3>
+          <ul lang="en">
+            <li>DogMau Auto Center, a management system for repair shops, team of four: <span class="aw">highest grade from the panel at the final pitch</span></li>
+            <li>MoneyTrack, a personal finance tracker, team of three: <span class="aw">first in the professors' pick, second in the class vote</span></li>
+          </ul>
+          <ul lang="pt-BR">
+            <li>DogMau Auto Center, sistema de gestão para oficinas, equipe de quatro: <span class="aw">maior nota da banca no pitch final</span></li>
+            <li>MoneyTrack, controle financeiro pessoal, equipe de três: <span class="aw">1º na escolha dos professores, 2º na votação da turma</span></li>
+          </ul>
+        </li>
+      </ol>
+      <div class="stk ic-dark" data-ui>
+        <h3>Stack</h3>
+        <ul aria-label="Stack"><li><img loading="lazy" src="assets/icons/html-5.svg" alt="" width="14" height="20">HTML</li><li><img loading="lazy" src="assets/icons/css.svg" alt="" width="20" height="20">CSS</li><li><img loading="lazy" src="assets/icons/javascript.svg" alt="" width="20" height="20">JavaScript</li><li><img loading="lazy" src="assets/icons/python.svg" alt="" width="20" height="20">Python</li><li><img loading="lazy" src="assets/icons/django.svg" alt="" width="20" height="20">Django</li><li><img loading="lazy" src="assets/icons/fastapi.svg" alt="" width="20" height="20">FastAPI</li><li><img loading="lazy" src="assets/icons/java.svg" alt="" width="15" height="20">Java</li><li><img loading="lazy" src="assets/icons/spring.svg" alt="" width="20" height="20">Spring Boot</li><li><img loading="lazy" src="assets/icons/nodejs.svg" alt="" width="18" height="20">Node.js</li><li><img loading="lazy" class="ic-ink" src="assets/icons/rust.svg" alt="" width="20" height="20">Rust</li><li><img loading="lazy" src="assets/icons/mysql.svg" alt="" width="20" height="20">MySQL</li><li><img loading="lazy" class="ic-wide" src="assets/icons/sqlite.svg" alt="" width="31" height="14">SQLite</li><li><img loading="lazy" src="assets/icons/mongodb.svg" alt="" width="10" height="20">MongoDB</li><li><img loading="lazy" src="assets/icons/docker.svg" alt="" width="20" height="15">Docker</li><li><img loading="lazy" src="assets/icons/git.svg" alt="" width="20" height="20">Git</li><li><img loading="lazy" src="assets/icons/github-actions.svg" alt="" width="20" height="20">GitHub Actions</li><li><img loading="lazy" src="assets/icons/linux-tux.svg" alt="" width="17" height="20">Linux</li><li><img loading="lazy" src="assets/icons/pytest.svg" alt="" width="20" height="20">pytest</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="closing" id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span lang="en">Contact</span><span lang="pt-BR">Contato</span></h2>
+      <div class="ct">
+        <article class="hud">
+          <h3><span lang="en">Recruiters</span><span lang="pt-BR">Recrutadores</span></h3>
+          <p lang="en">Hiring a junior developer? Send me the role by email or reach out on LinkedIn.</p>
+          <p lang="pt-BR">Contratando um desenvolvedor júnior? Me mande a vaga por e-mail ou fale comigo no LinkedIn.</p>
+          <div class="lk">
+            <a class="btn" lang="en" href="mailto:brunohinzcristiani@gmail.com?subject=Junior%20developer%20role">Email about a role</a>
+            <a class="btn" lang="pt-BR" href="mailto:brunohinzcristiani@gmail.com?subject=Vaga%20de%20desenvolvedor%20j%C3%BAnior">Enviar a vaga por e-mail</a>
+            <a class="btn c" href="https://www.linkedin.com/in/brunohinz/"><span lang="en">Open LinkedIn</span><span lang="pt-BR">Abrir o LinkedIn</span></a>
+          </div>
+        </article>
+        <article class="hud c">
+          <h3><span lang="en">Businesses</span><span lang="pt-BR">Negócios</span></h3>
+          <p lang="en">Tell me what you need and by when, and I'll reply with scope, timeline and a price.</p>
+          <p lang="pt-BR">Conte o que precisa e para quando, e eu respondo com escopo, prazo e preço.</p>
+          <div class="lk">
+            <a class="btn" lang="en" href="mailto:brunohinzcristiani@gmail.com?subject=Project%20quote">Ask for a quote</a>
+            <a class="btn" lang="pt-BR" href="mailto:brunohinzcristiani@gmail.com?subject=Pedido%20de%20or%C3%A7amento">Pedir orçamento</a>
+          </div>
+        </article>
+      </div>
+      <div class="mail">
+        <code id="em">brunohinzcristiani@gmail.com</code>
+        <button class="btn c" type="button" id="cp"><span lang="en">Copy the address</span><span lang="pt-BR">Copiar o endereço</span></button>
+        <span class="ok" id="cpok" role="status"></span>
+      </div>
+    </div>
+    <div class="legal">
+      <nav aria-label="Profiles">
+        <a href="https://github.com/brunohinz">github.com/brunohinz</a>
+        <a href="https://www.linkedin.com/in/brunohinz/">linkedin.com/in/brunohinz</a>
+      </nav>
+      <p><span lang="en">© 2026 Bruno Hinz Cristiani · Piraquara, Paraná · The ASCII screens are recreations of each project's interface · Logos are trademarks of their owners</span><span lang="pt-BR">© 2026 Bruno Hinz Cristiani · Piraquara, Paraná · As telas em ASCII recriam a interface de cada projeto · Logos são marcas de seus donos</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMAIL = 'brunohinzcristiani@gmail.com';
+const lang = () => root.getAttribute('data-lang') === 'pt' ? 'pt' : 'en';
+
+const langBtns = [...document.querySelectorAll('.lang button')];
+function setLang(l) {
+  root.setAttribute('data-lang', l);
+  root.lang = l === 'pt' ? 'pt-BR' : 'en';
+  langBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  try { localStorage.setItem('bh-lang', l); } catch (e) {}
+}
+langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+setLang(lang());
+
+/* phone menu */
+const top = document.querySelector('header.nav'), menuBtn = document.querySelector('.menu-btn');
+const behind = [document.getElementById('main'), document.querySelector('footer.closing')].filter(Boolean);
+function menu(open) {
+  top.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+  behind.forEach(el => { el.inert = open; });
+  if (open) requestAnimationFrame(() => document.querySelector('.links a').focus({ preventScroll: true }));
+}
+menuBtn.addEventListener('click', () => menu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => menu(false)));
+matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) menu(false); });
+
+/* 4: a short glide to the section a link names, so you see where you went (instant under reduced motion) */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.classList.contains('skip') || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const id = a.getAttribute('href').slice(1), el = id ? document.getElementById(id) : null;
+  if (!el) return;
+  e.preventDefault();
+  const to = Math.round(el.getBoundingClientRect().top + scrollY), from = scrollY, dist = to - from;
+  const done = () => { history.pushState(null, '', '#' + id); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); };
+  if (reduce || Math.abs(dist) < 2) { scrollTo(0, to); done(); return; }
+  const dur = Math.min(650, 380 + Math.abs(dist) / 40), t0 = performance.now();
+  const ease = k => 1 - Math.pow(1 - k, 4);
+  let stop = false; const cancel = () => { stop = true; };
+  addEventListener('wheel', cancel, { once: true, passive: true }); addEventListener('touchstart', cancel, { once: true, passive: true });
+  (function f(now) {
+    if (stop) return;
+    const k = Math.min(1, (now - t0) / dur);
+    scrollTo(0, from + dist * ease(k));
+    if (k < 1) requestAnimationFrame(f); else { removeEventListener('wheel', cancel); removeEventListener('touchstart', cancel); done(); }
+  })(t0);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('open')) { menu(false); menuBtn.focus(); } });
+
+/* mark the section on screen in the nav */
+const navLinks = [...document.querySelectorAll('.links a')];
+const owner = { projects: 'projects', systems: 'projects', tools: 'projects', services: 'services', experience: 'experience', contact: 'contact' };
+const secs = [...document.querySelectorAll('main > section, footer.closing')];
+let markQueued = false;
+function mark() {
+  markQueued = false;
+  const y = innerHeight * 0.5;
+  const cur = secs.find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+  const id = cur ? owner[cur.id] : null;
+  navLinks.forEach(a => { const on = !!id && a.getAttribute('href') === '#' + id; if (a.getAttribute('aria-current') !== String(on)) a.setAttribute('aria-current', String(on)); });
+}
+addEventListener('scroll', () => { if (!markQueued) { markQueued = true; requestAnimationFrame(mark); } top.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
+top.classList.toggle('scrolled', scrollY > 4);
+mark();
+
+const DIG = {
+  '0':['█▀█','█ █','▀▀▀'],'1':[' ▀█','  █','  ▀'],'2':['▀▀█','█▀▀','▀▀▀'],'3':['▀▀█',' ▀█','▀▀▀'],
+  '4':['█ █','▀▀█','  ▀'],'5':['█▀▀','▀▀█','▀▀▀'],'6':['█▀▀','█▀█','▀▀▀'],'7':['▀▀█','  █','  ▀'],
+  '8':['█▀█','█▀█','▀▀▀'],'9':['█▀█','▀▀█','▀▀▀'],':':[' ','▀','▀']
+};
+const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false });
+const bigclk = document.getElementById('bigclk');
+function tick() {
+  const t = fmt.format(new Date());
+  document.querySelectorAll('.now').forEach(n => { n.textContent = t; });
+  if (bigclk) bigclk.textContent = [0, 1, 2].map(r => '     ' + [...t].map(ch => (DIG[ch] || DIG['0'])[r].split('').map(x => x + x).join('')).join(' ')).join('\n');
+}
+tick();
+setInterval(tick, 20000);
+
+const cpBtn = document.getElementById('cp'), cpOk = document.getElementById('cpok');
+cpBtn.addEventListener('click', async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(EMAIL); ok = true; } catch (e) {}
+  if (!ok) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('em'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  cpOk.textContent = ok ? (lang() === 'pt' ? 'Copiado' : 'Copied') : (lang() === 'pt' ? 'Selecionado: use Ctrl+C' : 'Selected: press Ctrl+C');
+  setTimeout(() => { cpOk.textContent = ''; }, 2600);
+});
+
+/* rain over the city, with a pause button */
+const cv = document.getElementById('rain');
+const cx = cv.getContext('2d');
+const rainBtn = document.getElementById('rainBtn');
+let drops = [], ripples = [], W = 0, H = 0, streetY = 0, scale = 1, running = false, seen = true, paused = reduce, last = 0, t0 = 0;
+if (reduce) rainBtn.hidden = true;
+/* three depths of rain: far drops are short, faint and slow; near drops are long, bright and fast */
+const LAYERS = [
+  { per: 7000, len: [5, 9], v: [7, 9], a: [.07, .14], w: .6, lands: false },
+  { per: 11000, len: [11, 18], v: [12, 15], a: [.14, .26], w: 1, lands: true },
+  { per: 42000, len: [24, 38], v: [21, 26], a: [.2, .34], w: 1.5, lands: true }
+];
+const TINTS = ['255,90,220', '60,235,255', '255,206,120', '215,225,255'];
+const rnd = (a, b) => a + Math.random() * (b - a);
+function drop(L, anywhere) {
+  return { L, k: Math.random(), x: rnd(-40, W * 1.15), y: anywhere ? rnd(-H * .1, H) : rnd(-60, -10), l: rnd(...L.len), v: rnd(...L.v), a: rnd(...L.a),
+           land: L.lands ? rnd(streetY + 4, H) : H + 40 };
+}
+function size() {
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  /* the city image is drawn cover, bottom-anchored, 1600x720 with the street at y 600 */
+  scale = Math.max(W / 1600, H / 720);
+  streetY = H - 120 * scale;
+  drops = [];
+  for (const L of LAYERS) for (let i = 0, n = Math.round(W * H / L.per); i < n; i++) drops.push(drop(L, true));
+  ripples = [];
+  paint(0);
+}
+/* the shower: full for 5 s, easing over 4 s into a drizzle of about a third */
+let dens = 1;
+function density(now) { if (!t0) t0 = now; const e = (now - t0 - 5000) / 4000; if (e <= 0) return 1; const s = Math.min(1, e); return 1 - .66 * s * s * (3 - 2 * s); }
+function paint(now) {
+  cx.clearRect(0, 0, W, H);
+  /* a slow mist drifting over the street */
+  for (let k = 0; k < 2; k++) {
+    const mx = k ? W * .72 : W * .24; /* still: no slow loop to stare at */
+    const g = cx.createRadialGradient(mx, streetY - 20 * scale, 0, mx, streetY - 20 * scale, W * .45);
+    g.addColorStop(0, k ? 'rgba(255,47,209,.07)' : 'rgba(150,170,255,.06)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = g; cx.fillRect(0, streetY - 160 * scale, W, 260 * scale);
+  }
+  for (const L of LAYERS) {
+    cx.lineWidth = L.w; cx.lineCap = 'round';
+    for (const d of drops) {
+      if (d.L !== L || d.k > dens) continue;
+      cx.strokeStyle = 'rgba(200,220,255,' + d.a.toFixed(2) + ')';
+      cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l * .18, d.y + d.l); cx.stroke();
+    }
+  }
+  /* splashes: a ring that widens on the wet street, and two flecks thrown up */
+  cx.lineWidth = 1;
+  for (const r of ripples) {
+    const k = (now - r.t) / r.life; if (k < 0 || k > 1) continue;
+    const rx = r.size * (0.3 + k), al = (1 - k) * r.a;
+    cx.strokeStyle = 'rgba(' + r.c + ',' + al.toFixed(3) + ')';
+    cx.beginPath(); cx.ellipse(r.x, r.y, rx, rx * .26, 0, 0, Math.PI * 2); cx.stroke();
+    if (k < .35) {
+      const up = r.size * 1.4 * k;
+      cx.strokeStyle = 'rgba(215,225,255,' + ((.35 - k) * 1.4 * r.a).toFixed(3) + ')';
+      cx.beginPath(); cx.moveTo(r.x - up * .6, r.y - up); cx.lineTo(r.x - up * .6 - 1, r.y - up - 2);
+      cx.moveTo(r.x + up * .7, r.y - up * .9); cx.lineTo(r.x + up * .7 + 1, r.y - up * .9 - 2); cx.stroke();
+    }
+  }
+}
+function step(now) {
+  if (!running) return;
+  if (now - last > 33) {
+    last = now; dens = density(now);
+    for (let i = 0; i < drops.length; i++) {
+      const d = drops[i];
+      d.y += d.v; d.x -= d.v * .18;
+      if (d.y + d.l > d.land) {
+        if (d.L.lands && d.k <= dens && ripples.length < 140) {
+          const depth = (d.land - streetY) / Math.max(1, H - streetY); /* lower on the street = nearer = bigger */
+          ripples.push({ x: d.x - d.l * .18, y: d.land, t: now, life: rnd(380, 620), size: (4 + 10 * depth) * (d.L.w > 1 ? 1.4 : 1),
+                         a: rnd(.25, .5), c: TINTS[(Math.random() * TINTS.length) | 0] });
+        }
+        drops[i] = drop(d.L, false);
+      }
+    }
+    ripples = ripples.filter(r => now - r.t < r.life);
+    paint(now);
+  }
+  requestAnimationFrame(step);
+}
+function go() { if (!paused && seen && !document.hidden && !running) { running = true; requestAnimationFrame(step); } }
+rainBtn.addEventListener('click', () => {
+  paused = !paused;
+  rainBtn.querySelector('[lang=en]').textContent = paused ? 'Play rain' : 'Pause rain';
+  rainBtn.querySelector('[lang=pt-BR]').textContent = paused ? 'Ligar chuva' : 'Pausar chuva';
+  if (paused) running = false; else go();
+});
+new ResizeObserver(size).observe(cv);
+new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) go(); else running = false; }).observe(cv);
+document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else go(); });
+
+/* the NeonOS donut spins while you point at its card */
+const dz = document.querySelector('.donut .dz');
+const donutCard = dz ? dz.closest('.card') : null;
+let spin = false, A = 0.8, B = 2.2;
+function donutFrame(a, b) {
+  const Wd = 40, Hd = 12, out = Array(Wd * Hd).fill(' '), z = new Float32Array(Wd * Hd);
+  for (let j = 0; j < 6.28; j += 0.07) for (let i = 0; i < 6.28; i += 0.02) {
+    const c = Math.sin(i), d = Math.cos(j), e = Math.sin(a), s = Math.sin(j), g = Math.cos(a), hh = d + 2;
+    const D = 1 / (c * hh * e + s * g + 5), l = Math.cos(i), m = Math.cos(b), nn = Math.sin(b), t = c * hh * g - s * e;
+    const x = Math.floor(Wd / 2 + 19 * D * (l * hh * m - t * nn)), y = Math.floor(Hd / 2 + 7 * D * (l * hh * nn + t * m));
+    const o = x + Wd * y, N = Math.floor(8 * ((s * e - c * d * g) * m - c * d * e - s * g - l * d * nn));
+    if (Hd > y && y >= 0 && x >= 0 && Wd > x && D > z[o]) { z[o] = D; out[o] = '.,-~:;=!*#$@'[N > 0 ? N : 0]; }
+  }
+  let txt = '';
+  for (let k = 0; k < Hd; k++) txt += out.slice(k * Wd, k * Wd + Wd).join('').replace(/\s+$/, '') + (k < Hd - 1 ? '\n' : '');
+  return txt;
+}
+function spinLoop() {
+  if (!spin) return;
+  A += 0.07; B += 0.035;
+  dz.textContent = donutFrame(A, B);
+  setTimeout(() => requestAnimationFrame(spinLoop), 50);
+}
+if (donutCard && !reduce) {
+  const on = () => { if (!spin) { spin = true; spinLoop(); } };
+  const off = () => { spin = false; };
+  donutCard.addEventListener('pointerenter', on);
+  donutCard.addEventListener('pointerleave', off);
+  donutCard.addEventListener('focusin', on);
+  donutCard.addEventListener('focusout', off);
+}
+}
+</script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/moments/moments.js"></script>
+</body>
+</html>
