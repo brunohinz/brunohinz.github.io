@@ -6,7 +6,7 @@ Personal portfolio: web interfaces, dashboards and Python APIs.
 
 ![Preview of the portfolio homepage](preview.png)
 
-A static site in English and Portuguese. It presents selected projects, freelance services, and how to get in touch. Open to remote junior developer roles, to on-site or hybrid junior roles in the Curitiba area, and to freelance work.
+A static site in English and Portuguese. It presents selected projects, freelance services, and how to get in touch. Open to junior roles, remote or on-site in Curitiba, and freelance work.
 
 ## Featured projects
 
