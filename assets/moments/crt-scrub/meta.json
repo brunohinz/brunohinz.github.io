@@ -7,9 +7,9 @@
   "cost": "medium",
   "webgl": 0,
   "pages": ["software"],
-  "look": "A transparent CRT with an ASCII donut pins under the nav and opens into its parts as the page scrolls, assembled at the top of the track and exploded at the bottom.",
-  "reduced": "The assembled frame stands, one screen tall. Same without script, and when the visitor asks for less data.",
-  "phone": "The same scrub, drawing one frame at a time.",
+  "look": "The hero pins the name beside the CRT. Scrolling opens the case from assembled to exploded, then the whole opening hands off into About.",
+  "reduced": "The assembled frame stands with the hero copy, one screen tall. Same without script, and when the visitor asks for less data.",
+  "phone": "The same scrub, the name stacked above the monitor, one decoded frame at a time.",
   "maxPerPage": 1,
   "weight": 2,
   "needs": {

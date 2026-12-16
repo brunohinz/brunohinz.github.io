@@ -1,34 +1,36 @@
 /*
-  crt-scrub - the CRT picture pins and opens from assembled to exploded as the page scrolls.
-  96 webp frames, sampled across the 10s transition (240 source frames, 1280×720). The flat
-  background is transparent: the render's black sat a step off the page night (#07080f), so
-  the page colour shows through and the seam with the hero disappears.
-  Reduced motion, save-data, and no script: the assembled frame stands, one screen tall.
-  Runs on a phone (export phone): one decoded frame on the canvas at a time, not a filmstrip.
+  crt-scrub - the opening. The hero pins the name beside the CRT and scrolling opens the
+  case from assembled to exploded. 96 webp frames sampled across the 10s transition.
+  The flat background is transparent so the page night (#07080f) shows through.
+  Reduced motion, save-data, and no script: the assembled frame stands with the hero
+  copy, one screen, and the tall track is not there.
+  Runs on a phone (export phone): one decoded frame on the canvas at a time.
 */
 export const phone = true;
 
 const COUNT = 96;
 const BASE = new URL('../../crt/', import.meta.url);
+/* the machine's box inside the 16:9 frame, so the stage shows the object rather than the render's empty margin */
+const SUB = { x0: 0.145, y0: 0.04, x1: 0.805, y1: 0.975 };
 const saveData = () => !!(navigator.connection && navigator.connection.saveData);
 
 export default function (root, opts, lib) {
   const html = document.documentElement;
-  if (lib.reduced() || saveData()) { html.classList.remove('crt-scrub'); return {}; }
-
-  const pin = root.querySelector('.crt__pin');
+  const stage = root.querySelector('.crt__stage');
   const still = root.querySelector('.crt__still');
-  const meter = root.querySelector('.crt__meter span');
-  if (!pin || !still) { html.classList.remove('crt-scrub'); return {}; }
+  if (!stage || !still) { html.classList.remove('crt-scrub'); return {}; }
 
   const canvas = document.createElement('canvas');
   canvas.className = 'crt__view';
   canvas.setAttribute('aria-hidden', 'true');
-  pin.insertBefore(canvas, pin.firstChild);
+  stage.insertBefore(canvas, still);
   const ctx = canvas.getContext('2d');
   if (!ctx) { html.classList.remove('crt-scrub'); canvas.remove(); return {}; }
 
-  root.classList.add('is-live');
+  const quiet = lib.reduced() || saveData();
+  if (quiet) html.classList.remove('crt-scrub');
+  else root.classList.add('is-live');
+
   const frames = new Array(COUNT);
   const pending = new Set();
   const failed = new Set();
@@ -51,20 +53,22 @@ export default function (root, opts, lib) {
     return true;
   }
 
-  /* a portrait phone letterboxes the 16:9 frame; a slight scale keeps the whole
-     object on screen and uses the empty margin in the render */
-  const zoom = () => (window.innerWidth < 640 ? 1.32 : 1);
-
   function blit(im, fill) {
     const w = canvas.width, h = canvas.height;
     if (!w || !h || !im.naturalWidth) return;
     const ir = im.naturalWidth / im.naturalHeight;
     const cr = w / h;
-    const z = zoom();
-    const dw = (cr > ir ? h * ir : w) * z;
-    const dh = (cr > ir ? h : w / ir) * z;
-    if (fill) { ctx.fillStyle = '#07080f'; ctx.fillRect(0, 0, w, h); }
-    ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    let dw = cr > ir ? h * ir : w;
+    let dh = cr > ir ? h : w / ir;
+    const sw = dw * (SUB.x1 - SUB.x0);
+    const sh = dh * (SUB.y1 - SUB.y0);
+    const pad = 0.05;
+    const z = Math.min((w * (1 - pad * 2)) / sw, (h * (1 - pad * 2)) / sh);
+    dw *= z; dh *= z;
+    const subCx = ((SUB.x0 + SUB.x1) / 2 - 0.5) * dw;
+    const subCy = ((SUB.y0 + SUB.y1) / 2 - 0.5) * dh;
+    if (fill) { ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#07080f'; ctx.fillRect(0, 0, w, h); }
+    ctx.drawImage(im, (w - dw) / 2 - subCx, (h - dh) / 2 - subCy, dw, dh);
   }
 
   function show(p) {
@@ -86,6 +90,7 @@ export default function (root, opts, lib) {
   }
 
   function nextIndex() {
+    if (quiet) return (!frames[0] && !pending.has(0) && !failed.has(0)) ? 0 : -1;
     if (!frames[want] && !pending.has(want) && !failed.has(want)) return want;
     for (let step = 16; step >= 1; step = Math.floor(step / 2)) {
       for (let i = 0; i < COUNT; i += step) {
@@ -96,7 +101,8 @@ export default function (root, opts, lib) {
   }
 
   function pump() {
-    while (pending.size < 4) {
+    const cap = quiet ? 1 : 4;
+    while (pending.size < cap) {
       const index = nextIndex();
       if (index < 0) return;
       pending.add(index);
@@ -120,59 +126,46 @@ export default function (root, opts, lib) {
   if (still.complete && still.naturalWidth) frames[0] = still;
   else still.addEventListener('load', () => { if (!dead) { frames[0] = still; show(lastP); } }, { once: true });
 
-  function apply(p) {
-    lastP = p;
-    want = Math.round(Math.min(COUNT - 1, Math.max(0, p * (COUNT - 1))));
-    if (meter) meter.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    show(p);
-    pump();
-  }
-
-  /* scrub stops calling once progress clamps at 0 or 1, which would leave the
-     picture fixed over the next section. Placement follows every scroll. */
-  function place() {
-    const vh = window.innerHeight || 1;
-    const rect = root.getBoundingClientRect();
-    const past = rect.top <= 0 && rect.bottom < vh - 1;
-    const fixed = !past && rect.top <= 1 && rect.bottom >= vh - 1;
-    pin.classList.toggle('is-fixed', fixed);
-    pin.classList.toggle('is-end', past);
-  }
-  function onResize() { bw = 0; place(); show(lastP); }
-  addEventListener('scroll', place, { passive: true });
+  function onResize() { bw = 0; show(lastP); }
   addEventListener('resize', onResize);
-  place();
 
-  const scrub = lib.scrub(root, apply, { mode: 'hold', margin: '100% 0px' });
-  pump();
-
+  let scrub = null;
   let giveUp = 0;
-  const collapse = () => {
-    html.classList.remove('crt-scrub');
-    root.classList.remove('is-live');
-    pin.classList.remove('is-fixed', 'is-end');
-    still.style.visibility = '';
-  };
-  const watch = () => {
-    giveUp = setTimeout(() => {
-      if (dead || frames.filter(Boolean).length >= 2) return;
-      if (pending.size) { watch(); return; }
-      collapse();
-    }, 12000);
-  };
-  watch();
+  if (!quiet) {
+    function apply(p) {
+      lastP = p;
+      want = Math.round(Math.min(COUNT - 1, Math.max(0, p * (COUNT - 1))));
+      show(p);
+      pump();
+    }
+    scrub = lib.scrub(root, apply, { mode: 'hold', margin: '100% 0px' });
+    const collapse = () => {
+      html.classList.remove('crt-scrub');
+      root.classList.remove('is-live');
+      still.style.visibility = '';
+    };
+    const watch = () => {
+      giveUp = setTimeout(() => {
+        if (dead || frames.filter(Boolean).length >= 2) return;
+        if (pending.size) { watch(); return; }
+        collapse();
+      }, 12000);
+    };
+    watch();
+  }
+
+  if (frames[0]) show(0);
+  pump();
 
   return {
     destroy() {
       dead = true;
       clearTimeout(giveUp);
-      removeEventListener('scroll', place);
       removeEventListener('resize', onResize);
-      scrub.destroy();
+      scrub?.destroy();
       canvas.remove();
       still.style.visibility = '';
       root.classList.remove('is-live');
-      pin.classList.remove('is-fixed', 'is-end');
     },
   };
 }
