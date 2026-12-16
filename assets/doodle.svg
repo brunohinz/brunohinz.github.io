@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- CRT and keyboard, top left -->
+    <rect x="16" y="18" width="92" height="58" rx="7" stroke="#22e8ff" stroke-width="1.8" opacity=".55"/>
+    <path d="M30 34h64M30 46h42" stroke="#ff2fd1" stroke-width="1.5" opacity=".48"/>
+    <path d="M38 76h48M52 76v9M74 76v9M44 85h48" stroke="#22e8ff" stroke-width="1.6" opacity=".5"/>
+    <!-- target -->
+    <circle cx="196" cy="46" r="24" stroke="#ff2fd1" stroke-width="1.7" opacity=".52"/>
+    <circle cx="196" cy="46" r="9" stroke="#22e8ff" stroke-width="1.6" opacity=".55"/>
+    <!-- spark -->
+    <path d="M150 28l5 3-5 3-3 5-3-5-5-3 5-3 3-5z" stroke="#22e8ff" stroke-width="1.4" opacity=".55"/>
+    <!-- terminal -->
+    <rect x="292" y="22" width="88" height="40" rx="4" stroke="#ff2fd1" stroke-width="1.7" opacity=".5"/>
+    <path d="M304 36h64M304 48h40" stroke="#22e8ff" stroke-width="1.5" opacity=".48"/>
+    <!-- wave -->
+    <path d="M118 118c16-16 20 14 36 0s18 14 34 0 16 12 32 0" stroke="#22e8ff" stroke-width="1.7" opacity=".5"/>
+    <!-- crosshair -->
+    <circle cx="268" cy="112" r="14" stroke="#ff2fd1" stroke-width="1.6" opacity=".5"/>
+    <path d="M268 94v36M250 112h36" stroke="#22e8ff" stroke-width="1.4" opacity=".46"/>
+    <!-- star -->
+    <path d="M352 108l3.4 8.4 8.8 1.2-6.6 5.6 2 8.6-7.6-4.6-7.6 4.6 2-8.6-6.6-5.6 8.8-1.2z" stroke="#ff2fd1" stroke-width="1.5" opacity=".55"/>
+    <!-- corner marks -->
+    <path d="M22 168h26M22 168v26" stroke="#22e8ff" stroke-width="1.8" opacity=".52"/>
+    <path d="M108 214h-26M82 214v-26" stroke="#ff2fd1" stroke-width="1.7" opacity=".5"/>
+    <!-- small monitor -->
+    <rect x="132" y="156" width="70" height="46" rx="5" stroke="#22e8ff" stroke-width="1.7" opacity=".52"/>
+    <path d="M146 170h42M146 182h28" stroke="#ff2fd1" stroke-width="1.4" opacity=".46"/>
+    <path d="M154 202h26M160 202v8M174 202v8" stroke="#22e8ff" stroke-width="1.4" opacity=".46"/>
+    <!-- chip -->
+    <rect x="300" y="168" width="42" height="42" stroke="#22e8ff" stroke-width="1.7" opacity=".52"/>
+    <path d="M300 180h-12M300 192h-12M300 204h-12M342 180h12M342 192h12M342 204h12M312 168v-12M330 168v-12M312 210v12M330 210v12" stroke="#ff2fd1" stroke-width="1.4" opacity=".5"/>
+    <!-- spark -->
+    <path d="M248 176l6 3.2-6 3.2-3.2 6-3.2-6-6-3.2 6-3.2 3.2-6z" stroke="#22e8ff" stroke-width="1.4" opacity=".52"/>
+    <!-- arc -->
+    <path d="M24 268c12 16 34 16 46 0" stroke="#22e8ff" stroke-width="1.6" opacity=".48"/>
+    <!-- window -->
+    <rect x="96" y="248" width="78" height="32" rx="3" stroke="#ff2fd1" stroke-width="1.6" opacity=".5"/>
+    <path d="M106 260h58M106 270h36" stroke="#22e8ff" stroke-width="1.4" opacity=".46"/>
+    <!-- circle cross -->
+    <circle cx="230" cy="262" r="18" stroke="#ff2fd1" stroke-width="1.6" opacity=".5"/>
+    <path d="M230 244v36M212 262h36" stroke="#22e8ff" stroke-width="1.3" opacity=".46"/>
+    <!-- wave -->
+    <path d="M280 258c14-14 18 12 32 0s16 12 30 0" stroke="#22e8ff" stroke-width="1.6" opacity=".5"/>
+    <!-- star -->
+    <path d="M368 250l2.6 6.4 6.8 1-5.2 4.4 1.6 6.6-5.8-3.6-5.8 3.6 1.6-6.6-5.2-4.4 6.8-1z" stroke="#ff2fd1" stroke-width="1.4" opacity=".52"/>
+    <!-- keyboard -->
+    <path d="M28 328h86M36 328v8M52 328v8M68 328v8M84 328v8M28 336h86" stroke="#22e8ff" stroke-width="1.6" opacity=".5"/>
+    <!-- bracket pair -->
+    <path d="M140 318h22M140 318v28" stroke="#ff2fd1" stroke-width="1.7" opacity=".5"/>
+    <path d="M196 360h-22M174 360v-28" stroke="#22e8ff" stroke-width="1.7" opacity=".48"/>
+    <!-- mini crt -->
+    <rect x="214" y="312" width="58" height="36" rx="4" stroke="#22e8ff" stroke-width="1.6" opacity=".52"/>
+    <path d="M224 324h38M224 334h24" stroke="#ff2fd1" stroke-width="1.3" opacity=".46"/>
+    <!-- spark and circle -->
+    <path d="M300 330l5 2.6-5 2.6-2.6 5-2.6-5-5-2.6 5-2.6 2.6-5z" stroke="#22e8ff" stroke-width="1.4" opacity=".55"/>
+    <circle cx="348" cy="348" r="16" stroke="#ff2fd1" stroke-width="1.6" opacity=".5"/>
+    <circle cx="348" cy="348" r="5" stroke="#22e8ff" stroke-width="1.4" opacity=".5"/>
+    <!-- squiggle -->
+    <path d="M16 372c18-10 14 10 32 0s14 10 30 0" stroke="#22e8ff" stroke-width="1.5" opacity=".46"/>
+    <path d="M250 384c16-8 12 8 28 0s12 8 26 0" stroke="#ff2fd1" stroke-width="1.5" opacity=".44"/>
+  </g>
+</svg>

@@ -31,18 +31,21 @@ var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='pt'?'pt
 </script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add('crt-scrub')</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js"><link rel="modulepreload" href="assets/moments/crt-scrub/moment.js">
 <style>
-/* VOICE  a rain-soaked night-city poster: loud signage, calm reading text
+/* VOICE  night signage, calm reading text. The opening is the name beside the CRT.
    COLOUR night #07080f, magenta #ff2fd1 leads, cyan #22e8ff supports, amber #ffc23d for depth (no violet); text #eef3ff, muted #a3adc8, panels #0e1020
    TYPE   Michroma for the name, section titles and nav; Schibsted Grotesk for text + JetBrains Mono for figures and labels (JetBrains Mono only inside the ASCII screens)
-   SCREENS hero 1 · about 1 · projects 1 · systems 1 · tools 1 · services 1 · experience 1 · contact+footer 1 (phones: --hm) */
+   SCREENS hero (name + crt scrub) · about 1 · projects 1 · systems 1 · tools 1 · services 1 · experience 1 · contact+footer 1 (phones: --hm) */
 :root{color-scheme:dark;--bg:#07080f;--panel:#07080f;--edge:#26304f;--ink:#eef3ff;--mut:#a3adc8;--mag:#ff2fd1;--cy:#22e8ff;--amb:#ffc23d;--core:#ffe6f9;
   --ease:cubic-bezier(.2,.8,.2,1);--action:var(--mag);--action-ink:#fff;--card:var(--panel);--line-strong:var(--edge);--r-btn:0;--s-2:8px;
   --nav:64px;--g:48px;--padt:120px;--padb:48px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:0;scroll-behavior:auto;background:var(--bg);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(assets/doodle.svg) 0 0/340px 340px repeat;opacity:1}
+main,footer.closing{position:relative;z-index:1}
 [data-lang=en] [lang=pt-BR],[data-lang=pt] [lang=en]{display:none!important}
 a{color:var(--cy);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
@@ -62,7 +65,7 @@ h3{font:600 1.4375rem/1.25 "Schibsted Grotesk",system-ui,sans-serif;letter-spaci
 .lk{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:1023px){:root{--padt:112px}}
 @media(min-width:700px) and (max-width:1023px){:root{--g:64px}}
-@media(max-width:639px){:root{--g:20px;--padt:96px}main>section,footer.closing{height:auto;min-height:calc(var(--hm,1) * 100lvh)}.hero{min-height:100svh!important}.hero>.wrap{min-height:calc(100svh - 112px)}#cp{width:100%}h2{font-size:1.5rem}}
+@media(max-width:639px){:root{--g:20px;--padt:96px}main>section,footer.closing{height:auto;min-height:calc(var(--hm,1) * 100lvh)}#cp{width:100%}h2{font-size:1.5rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:color,background-color,border-color,opacity,box-shadow,text-shadow,visibility!important;transition-duration:.2s!important}}
 @media (prefers-reduced-transparency:reduce){.nav::before{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media (prefers-contrast:more){.nav::before{background:var(--bg)!important;backdrop-filter:none!important}.nav{border-bottom:2px solid var(--ink)}.nav::after{display:none}}
@@ -93,18 +96,89 @@ h3{font:600 1.4375rem/1.25 "Schibsted Grotesk",system-ui,sans-serif;letter-spaci
   .links a{font:400 1.5rem/1.2 "Michroma","Schibsted Grotesk",sans-serif;min-height:64px;border-bottom:1px solid var(--edge)}
 }
 
-/* hero */
-.hero{position:relative;min-height:100svh;padding:var(--padt) 0 64px;overflow:hidden;background:var(--bg)}
-.hero canvas{position:absolute;left:0;top:var(--nav);width:100%;height:calc(100% - var(--nav));display:block;z-index:0;background:url(assets/city.svg) 50% 100%/cover no-repeat}
-.hero>.wrap{min-height:calc(100svh - var(--padt) - 64px);position:relative}
-.hero-text{text-align:center}
-.hero h1{margin:0;font:400 clamp(2.75rem,6.4vw,5.5rem)/1.05 "Michroma","Schibsted Grotesk",sans-serif;color:var(--core);letter-spacing:-.01em;text-shadow:0 0 2px #fff,0 0 10px var(--mag),0 0 24px var(--mag),0 0 52px rgba(255,47,209,.55)}
-.hero h1 .role{display:block;margin:16px auto 0;max-width:24em;font-size:clamp(1rem,1.7vw,1.375rem);line-height:1.3;letter-spacing:.04em;color:#dffcff;text-shadow:0 0 8px var(--cy),0 0 22px var(--cy)}
+/* hero — first screen is the name beside the CRT. Scrolling lifts the copy,
+   brings the monitor to the middle, opens it, and shows facts already on the page. */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero__lead{margin:18px auto 0;max-width:52ch;font-size:1.125rem;line-height:1.5;color:#fff;text-shadow:0 1px 3px #000,0 0 18px #000}
-.hero .lk{justify-content:center;margin-top:22px}
-.pause{position:absolute;right:0;bottom:0;min-width:44px;min-height:44px;padding:0 14px;font:500 0.875rem "JetBrains Mono",ui-monospace,monospace;color:var(--ink);background:rgba(6,7,15,.8);border:1px solid #2f3a62;cursor:pointer}
-@media(max-width:639px){.hero{padding:88px 0 24px}.hero h1{font-size:2.5rem}.hero h1 .name{display:block}.hero__lead{font-size:1rem}.hero .lk{flex-direction:column}.hero .lk .btn{width:100%}}
+.hero{padding:0;background:transparent}
+.hero__pin{position:relative;z-index:1;display:flex;align-items:center;box-sizing:border-box;height:100svh;height:100dvh;padding:calc(var(--nav) + 20px) 0 22px;background:transparent}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,40px);align-items:center;width:min(1180px,calc(100% - 2 * var(--g)))}
+.hero-text{position:relative;z-index:4;text-align:left}
+.hero h1{margin:0;font:400 clamp(2.4rem,4.5vw,4.25rem)/1.02 "Michroma","Schibsted Grotesk",sans-serif;color:var(--core);letter-spacing:-.01em;text-shadow:0 0 2px #fff,0 0 10px var(--mag),0 0 24px var(--mag),0 0 52px rgba(255,47,209,.55)}
+.hero h1 .name{display:block}
+.hero h1 .role{display:block;margin:14px 0 0;max-width:22em;font-size:clamp(.95rem,1.5vw,1.25rem);line-height:1.3;letter-spacing:.04em;color:#dffcff;text-shadow:0 0 8px var(--cy),0 0 22px var(--cy)}
+.hero__lead{margin:14px 0 0;max-width:38em;font-size:1.0625rem;line-height:1.5;color:var(--ink)}
+.hero .lk{justify-content:flex-start;margin-top:18px}
+.crt__slot{height:min(70vh,640px);min-height:260px}
+.crt__stage{position:relative;height:100%;min-height:0;background:transparent}
+.crt__still,.crt__view{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
+html.crt-scrub .hero.is-live .crt__stage{position:absolute;z-index:1;margin:0;pointer-events:none}
+.crt__notes{position:absolute;z-index:2;left:0;right:0;top:calc(var(--nav) + 6px);bottom:14px;display:grid;grid-template-columns:minmax(240px,1fr) minmax(280px,38vw) minmax(240px,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;column-gap:28px;row-gap:12px;padding:0 max(18px,calc((100% - 1280px) / 2));pointer-events:none;visibility:hidden}
+html.crt-scrub .hero.is-live .crt__notes.is-on{visibility:visible}
+.crt__notes.is-on a{pointer-events:auto}
+.crt__stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
+.crt__stats b{display:block;font:500 clamp(2rem,3.4vw,2.75rem)/1 "JetBrains Mono",ui-monospace,monospace;color:var(--amb);text-shadow:0 0 16px rgba(255,194,61,.55)}
+.crt__stats p{margin:0;text-align:center}
+.crt__stats [lang]{display:block;margin:4px auto 0;color:var(--ink);font-size:1rem;line-height:1.3}
+.crt__projects{grid-column:1;grid-row:2;align-self:center;justify-self:end;text-align:left;max-width:36ch;padding-right:18px;background:linear-gradient(var(--cy),var(--cy)) right center/2px 78% no-repeat}
+.crt__hole{grid-column:2;grid-row:2}
+.crt__side{grid-column:3;grid-row:2;align-self:center;justify-self:start;max-width:36ch;padding-left:18px;background:linear-gradient(var(--mag),var(--mag)) left center/2px 78% no-repeat}
+.crt__h{margin:0 0 10px;font:400 .8rem/1.2 "Michroma","Schibsted Grotesk",sans-serif;letter-spacing:.04em;color:#dffcff;text-shadow:0 0 8px var(--cy),0 0 18px rgba(34,232,255,.65)}
+.crt__h a{color:inherit;text-decoration:none;text-shadow:inherit}
+.crt__side .crt__h{margin-top:16px}
+.crt__side .crt__h:first-child{margin-top:0}
+.crt__projects>a,.crt__side li{display:block;margin:0 0 9px;color:#fff;text-decoration:none}
+.crt__projects b{display:block;font-size:1.2rem;font-weight:650;line-height:1.2;color:#fff;text-shadow:0 0 10px rgba(255,47,209,.45)}
+.crt__projects [lang]{display:block;margin-top:1px;color:var(--ink);font-size:1rem;line-height:1.3}
+.crt__side ul{list-style:none;margin:0;padding:0}
+.crt__side li{font-size:1.0625rem;font-weight:600;line-height:1.25}
+.crt__side li::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;background:var(--mag);box-shadow:0 0 8px var(--mag);vertical-align:middle}
+.crt__fact{margin:0 0 4px;font-size:1.0625rem;font-weight:600;line-height:1.35;color:#fff}
+.crt__beat{grid-column:1 / -1;grid-row:3;margin:0;text-align:center;font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:650;line-height:1.3;color:#bff8ff;text-shadow:0 0 10px var(--cy),0 0 22px rgba(34,232,255,.7)}
+html.crt-scrub .hero{min-height:210svh}
+html.crt-scrub .hero__pin{position:sticky;top:0}
+@media(max-width:959px){
+  .hero__pin{align-items:center;padding:calc(var(--nav) + 12px) 0 16px}
+  .hero__grid{grid-template-columns:minmax(0,1fr);gap:4px}
+  .crt__slot{height:min(40vh,320px);min-height:200px;width:100%}
+  html.crt-scrub .hero{min-height:188svh}
+  .crt__notes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(72px,1fr) auto auto;gap:4px 10px;top:var(--nav);bottom:2px;padding:2px var(--g) 4px;overflow:visible}
+  .crt__stats{grid-column:1 / -1;grid-row:1;gap:6px}
+  .crt__stats b{font-size:1.65rem}
+  .crt__stats [lang]{font-size:.875rem}
+  .crt__hole{display:block;grid-column:1 / -1;grid-row:2;min-height:72px}
+  .crt__projects{grid-column:1;grid-row:3;max-width:none;align-self:start;justify-self:stretch;padding:0;background:none}
+  .crt__side{grid-column:2;grid-row:3;max-width:none;align-self:start;justify-self:stretch;padding:0;background:none}
+  .crt__projects>a,.crt__side li{margin-bottom:2px}
+  .crt__projects b{font-size:1rem;overflow-wrap:anywhere}
+  .crt__side li,.crt__fact{font-size:.9375rem}
+  .crt__projects [lang]{font-size:.875rem;line-height:1.25}
+  .crt__h{margin-bottom:2px;font-size:.95rem}
+  .crt__h a{position:relative;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+  .crt__side .crt__h{margin-top:2px}
+  .crt__beat{grid-column:1 / -1;grid-row:4;font-size:1rem;text-align:left}
+}
+@media(max-width:959px) and (max-height:760px){
+  .crt__notes{gap:2px 8px}
+  .crt__stats{gap:4px}
+  .crt__stats b{font-size:1.4rem}
+  .crt__stats [lang]{font-size:.8125rem;line-height:1.2}
+  .crt__projects>a,.crt__side li{margin-bottom:1px}
+  .crt__projects b{font-size:.95rem;line-height:1.15}
+  .crt__projects [lang]{font-size:.8125rem;line-height:1.15}
+  .crt__side li,.crt__fact{font-size:.875rem;line-height:1.2}
+  .crt__beat{font-size:.9375rem;line-height:1.25}
+}
+@media(max-width:639px){
+  .hero h1{font-size:2.35rem}
+  .hero__lead{font-size:1rem}
+  .hero .lk{flex-direction:column}
+  .hero .lk .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html.crt-scrub .hero{min-height:100svh}
+  html.crt-scrub .hero__pin{position:relative;top:auto}
+  .crt__notes{display:none}
+}
 
 /* about */
 .ig{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
@@ -204,10 +278,11 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
 .legal p{margin:0;display:flex;align-items:center;min-height:44px}
 @media(max-width:780px){.ct{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:639px){footer.closing{--hm:2}.mail code{font-size:1.1875rem}}
+
 </style>
 </head>
 <body>
-<!-- deal: kind software (personal portfolio, kept neon on request) · palette: the client's own neon (magenta, cyan, amber) on night · type Michroma titles + Schibsted Grotesk text + JetBrains Mono (user pick) · hero: statement-sign over the city scene · effect: canvas rain (pause button) · moment: counter-rolls (about) · nav-cards style bar, footer-dark close -->
+<!-- deal: kind software (personal portfolio, kept neon on request) · palette: the client's own neon (magenta, cyan, amber) on night · type Michroma titles + Schibsted Grotesk text + JetBrains Mono (user pick) · hero: name beside the CRT, scroll centers and opens it, facts already on the page appear around it · moment: crt-scrub (the hero), counter-rolls (about) · nav-cards style bar, footer-dark close -->
 <header class="nav">
   <div class="wrap">
     <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="pt-BR">Pular para o conteúdo</span></a>
@@ -227,19 +302,55 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
 </header>
 
 <main id="main">
-<section class="hero" id="top" data-enter aria-labelledby="nm" style="--h:1;--hm:1">
-    <canvas id="rain" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="hero-text">
-      <h1 id="nm" data-enter-whole><span class="name">BRUNO</span> <span class="name">HINZ</span><span class="sr">, </span><span class="role"><span lang="en">IT intern &amp; aspiring junior developer</span><span lang="pt-BR">estagiário de TI e aspirante a desenvolvedor júnior</span></span></h1>
-      <p class="hero__lead" lang="en">Web interfaces, dashboards and the Python APIs behind them. IT intern since 2026 in Paraná, Brazil, open to junior roles, remote or on-site in Curitiba, and freelance work.</p>
-      <p class="hero__lead" lang="pt-BR">Interfaces web, dashboards e as APIs em Python por trás deles. Estagiário de TI desde 2026 no Paraná, aberto a vagas júnior, remotas ou presenciais em Curitiba, e a projetos freelance.</p>
-      <div class="lk">
-        <a class="btn" lang="en" href="mailto:brunohinzcristiani@gmail.com">Email me</a>
-        <a class="btn" lang="pt-BR" href="mailto:brunohinzcristiani@gmail.com">Mandar e-mail</a>
-        <a class="btn c" href="#projects"><span lang="en">See the projects</span><span lang="pt-BR">Ver os projetos</span></a>
+<section class="hero" id="top" data-moment="crt-scrub" data-enter aria-labelledby="nm" style="--h:1;--hm:1">
+  <div class="hero__pin">
+    <div class="wrap hero__grid">
+      <div class="hero-text">
+        <h1 id="nm" data-enter-whole><span class="name">BRUNO</span> <span class="name">HINZ</span><span class="sr">, </span><span class="role"><span lang="en">IT intern &amp; aspiring junior developer</span><span lang="pt-BR">estagiário de TI e aspirante a desenvolvedor júnior</span></span></h1>
+        <p class="hero__lead" lang="en">Web interfaces, dashboards and the Python APIs behind them. IT intern since 2026 in Paraná, Brazil, open to junior roles, remote or on-site in Curitiba, and freelance work.</p>
+        <p class="hero__lead" lang="pt-BR">Interfaces web, dashboards e as APIs em Python por trás deles. Estagiário de TI desde 2026 no Paraná, aberto a vagas júnior, remotas ou presenciais em Curitiba, e a projetos freelance.</p>
+        <div class="lk">
+          <a class="btn" lang="en" href="mailto:brunohinzcristiani@gmail.com">Email me</a>
+          <a class="btn" lang="pt-BR" href="mailto:brunohinzcristiani@gmail.com">Mandar e-mail</a>
+          <a class="btn c" href="#projects"><span lang="en">See the projects</span><span lang="pt-BR">Ver os projetos</span></a>
+        </div>
       </div>
-      <button class="pause" type="button" id="rainBtn"><span lang="en">Pause rain</span><span lang="pt-BR">Pausar chuva</span></button>
+      <div class="crt__slot">
+        <div class="crt__stage hero__media" role="img" aria-labelledby="crt-d">
+          <img class="crt__still" src="assets/crt/f000.webp" alt="" width="1280" height="720" decoding="async">
+          <p id="crt-d" class="sr"><span lang="en">A CRT monitor, assembled, then opened into its parts</span><span lang="pt-BR">Um monitor CRT, montado e depois aberto em suas peças</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="crt__notes" aria-hidden="true">
+      <div class="crt__stats">
+        <p><b>5</b><span lang="en">public projects on GitHub</span><span lang="pt-BR">projetos públicos no GitHub</span></p>
+        <p><b>8</b><span lang="en">ASCII effects in the NeonOS engine</span><span lang="pt-BR">efeitos ASCII no motor do NeonOS</span></p>
+        <p><b>2</b><span lang="en">course projects ranked first at PUCPR</span><span lang="pt-BR">projetos de disciplina em 1º lugar na PUCPR</span></p>
+      </div>
+      <div class="crt__projects">
+        <p class="crt__h"><a href="#projects"><span lang="en">Projects</span><span lang="pt-BR">Projetos</span></a></p>
+        <a href="#projects"><b>Carteira de Acordos</b><span lang="en">Payment agreements dashboard</span><span lang="pt-BR">Dashboard de acordos financeiros</span></a>
+        <a href="#systems"><b>NeonOS</b><span lang="en">An operating system with a cyberpunk interface</span><span lang="pt-BR">Sistema operacional com interface cyberpunk</span></a>
+        <a href="#systems"><b>CharOS</b><span lang="en">A gaming system drawn in characters</span><span lang="pt-BR">Sistema para jogos desenhado em caracteres</span></a>
+        <a href="#tools"><b>task-api-docker</b><span lang="en">A REST API with tests and Docker</span><span lang="pt-BR">API REST com testes e Docker</span></a>
+        <a href="#tools"><b>pdf-to-excel-extractor</b><span lang="en">Invoice PDFs to Excel, with the math checked</span><span lang="pt-BR">Faturas em PDF para Excel, com as contas conferidas</span></a>
+      </div>
+      <div class="crt__hole" aria-hidden="true"></div>
+      <div class="crt__side">
+        <p class="crt__h"><a href="#services"><span lang="en">Services</span><span lang="pt-BR">Serviços</span></a></p>
+        <ul>
+          <li><span lang="en">Websites for small businesses</span><span lang="pt-BR">Sites para pequenos negócios</span></li>
+          <li><span lang="en">Dashboards and admin panels</span><span lang="pt-BR">Dashboards e painéis</span></li>
+          <li><span lang="en">Automation and data extraction</span><span lang="pt-BR">Automação e extração de dados</span></li>
+          <li><span lang="en">APIs and back-end</span><span lang="pt-BR">APIs e back-end</span></li>
+        </ul>
+        <p class="crt__h"><a href="#about"><span lang="en">Study</span><span lang="pt-BR">Formação</span></a></p>
+        <p class="crt__fact"><span lang="en">Information Systems, PUCPR, 2025 to 2028</span><span lang="pt-BR">Sistemas de Informação, PUCPR, 2025 a 2028</span></p>
+        <p class="crt__h"><a href="#about"><span lang="en">Languages</span><span lang="pt-BR">Idiomas</span></a></p>
+        <p class="crt__fact"><span lang="en">Portuguese, English (fluent), Italian (basic)</span><span lang="pt-BR">Português, inglês (fluente), italiano (básico)</span></p>
+      </div>
+      <p class="crt__beat"><span lang="en">Open to junior developer roles and freelance projects.</span><span lang="pt-BR">Disponível para vagas de desenvolvedor júnior e projetos freelance.</span></p>
     </div>
   </div>
 </section>
@@ -253,8 +364,6 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
         <p class="lead" lang="pt-BR">Faço as telas em que as pessoas trabalham o dia inteiro, e os scripts que mantêm os números certos.</p>
         <p lang="en">I spent a year negotiating payment agreements before I wrote code for a living, so I know what an operator needs from a dashboard at 5 pm on the last day of the month. In my own time I build operating systems with interfaces drawn in characters and neon.</p>
         <p lang="pt-BR">Passei um ano negociando acordos de pagamento antes de programar profissionalmente, então sei o que um operador precisa de um dashboard às 17h do último dia do mês. No tempo livre crio sistemas operacionais com interfaces desenhadas em caracteres e neon.</p>
-        <p class="open" lang="en">Open to junior developer roles and freelance projects.</p>
-        <p class="open" lang="pt-BR">Disponível para vagas de desenvolvedor júnior e projetos freelance.</p>
       </div>
       <aside class="hud c status" aria-label="Quick facts">
         <p class="clock"><b class="now">--:--</b><span><span lang="en">in Piraquara, Brazil (UTC−3)</span><span lang="pt-BR">em Piraquara, Brasil (UTC−3)</span></span></p>
@@ -685,105 +794,6 @@ cpBtn.addEventListener('click', async () => {
   cpOk.textContent = ok ? (lang() === 'pt' ? 'Copiado' : 'Copied') : (lang() === 'pt' ? 'Selecionado: use Ctrl+C' : 'Selected: press Ctrl+C');
   setTimeout(() => { cpOk.textContent = ''; }, 2600);
 });
-
-/* rain over the city, with a pause button */
-const cv = document.getElementById('rain');
-const cx = cv.getContext('2d');
-const rainBtn = document.getElementById('rainBtn');
-let drops = [], ripples = [], W = 0, H = 0, streetY = 0, scale = 1, running = false, seen = true, paused = reduce, last = 0, t0 = 0;
-if (reduce) rainBtn.hidden = true;
-/* three depths of rain: far drops are short, faint and slow; near drops are long, bright and fast */
-const LAYERS = [
-  { per: 7000, len: [5, 9], v: [7, 9], a: [.07, .14], w: .6, lands: false },
-  { per: 11000, len: [11, 18], v: [12, 15], a: [.14, .26], w: 1, lands: true },
-  { per: 42000, len: [24, 38], v: [21, 26], a: [.2, .34], w: 1.5, lands: true }
-];
-const TINTS = ['255,90,220', '60,235,255', '255,206,120', '215,225,255'];
-const rnd = (a, b) => a + Math.random() * (b - a);
-function drop(L, anywhere) {
-  return { L, k: Math.random(), x: rnd(-40, W * 1.15), y: anywhere ? rnd(-H * .1, H) : rnd(-60, -10), l: rnd(...L.len), v: rnd(...L.v), a: rnd(...L.a),
-           land: L.lands ? rnd(streetY + 4, H) : H + 40 };
-}
-function size() {
-  const r = cv.getBoundingClientRect();
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  W = r.width; H = r.height;
-  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  /* the city image is drawn cover, bottom-anchored, 1600x720 with the street at y 600 */
-  scale = Math.max(W / 1600, H / 720);
-  streetY = H - 120 * scale;
-  drops = [];
-  for (const L of LAYERS) for (let i = 0, n = Math.round(W * H / L.per); i < n; i++) drops.push(drop(L, true));
-  ripples = [];
-  paint(0);
-}
-/* the shower: full for 5 s, easing over 4 s into a drizzle of about a third */
-let dens = 1;
-function density(now) { if (!t0) t0 = now; const e = (now - t0 - 5000) / 4000; if (e <= 0) return 1; const s = Math.min(1, e); return 1 - .66 * s * s * (3 - 2 * s); }
-function paint(now) {
-  cx.clearRect(0, 0, W, H);
-  /* a slow mist drifting over the street */
-  for (let k = 0; k < 2; k++) {
-    const mx = k ? W * .72 : W * .24; /* still: no slow loop to stare at */
-    const g = cx.createRadialGradient(mx, streetY - 20 * scale, 0, mx, streetY - 20 * scale, W * .45);
-    g.addColorStop(0, k ? 'rgba(255,47,209,.07)' : 'rgba(150,170,255,.06)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    cx.fillStyle = g; cx.fillRect(0, streetY - 160 * scale, W, 260 * scale);
-  }
-  for (const L of LAYERS) {
-    cx.lineWidth = L.w; cx.lineCap = 'round';
-    for (const d of drops) {
-      if (d.L !== L || d.k > dens) continue;
-      cx.strokeStyle = 'rgba(200,220,255,' + d.a.toFixed(2) + ')';
-      cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x - d.l * .18, d.y + d.l); cx.stroke();
-    }
-  }
-  /* splashes: a ring that widens on the wet street, and two flecks thrown up */
-  cx.lineWidth = 1;
-  for (const r of ripples) {
-    const k = (now - r.t) / r.life; if (k < 0 || k > 1) continue;
-    const rx = r.size * (0.3 + k), al = (1 - k) * r.a;
-    cx.strokeStyle = 'rgba(' + r.c + ',' + al.toFixed(3) + ')';
-    cx.beginPath(); cx.ellipse(r.x, r.y, rx, rx * .26, 0, 0, Math.PI * 2); cx.stroke();
-    if (k < .35) {
-      const up = r.size * 1.4 * k;
-      cx.strokeStyle = 'rgba(215,225,255,' + ((.35 - k) * 1.4 * r.a).toFixed(3) + ')';
-      cx.beginPath(); cx.moveTo(r.x - up * .6, r.y - up); cx.lineTo(r.x - up * .6 - 1, r.y - up - 2);
-      cx.moveTo(r.x + up * .7, r.y - up * .9); cx.lineTo(r.x + up * .7 + 1, r.y - up * .9 - 2); cx.stroke();
-    }
-  }
-}
-function step(now) {
-  if (!running) return;
-  if (now - last > 33) {
-    last = now; dens = density(now);
-    for (let i = 0; i < drops.length; i++) {
-      const d = drops[i];
-      d.y += d.v; d.x -= d.v * .18;
-      if (d.y + d.l > d.land) {
-        if (d.L.lands && d.k <= dens && ripples.length < 140) {
-          const depth = (d.land - streetY) / Math.max(1, H - streetY); /* lower on the street = nearer = bigger */
-          ripples.push({ x: d.x - d.l * .18, y: d.land, t: now, life: rnd(380, 620), size: (4 + 10 * depth) * (d.L.w > 1 ? 1.4 : 1),
-                         a: rnd(.25, .5), c: TINTS[(Math.random() * TINTS.length) | 0] });
-        }
-        drops[i] = drop(d.L, false);
-      }
-    }
-    ripples = ripples.filter(r => now - r.t < r.life);
-    paint(now);
-  }
-  requestAnimationFrame(step);
-}
-function go() { if (!paused && seen && !document.hidden && !running) { running = true; requestAnimationFrame(step); } }
-rainBtn.addEventListener('click', () => {
-  paused = !paused;
-  rainBtn.querySelector('[lang=en]').textContent = paused ? 'Play rain' : 'Pause rain';
-  rainBtn.querySelector('[lang=pt-BR]').textContent = paused ? 'Ligar chuva' : 'Pausar chuva';
-  if (paused) running = false; else go();
-});
-new ResizeObserver(size).observe(cv);
-new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) go(); else running = false; }).observe(cv);
-document.addEventListener('visibilitychange', () => { if (document.hidden) running = false; else go(); });
 
 /* the NeonOS donut spins while you point at its card */
 const dz = document.querySelector('.donut .dz');

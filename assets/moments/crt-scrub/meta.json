@@ -1,0 +1,24 @@
+{
+  "id": "crt-scrub",
+  "name": "CRT scrub",
+  "kind": "media",
+  "fits": ["statement"],
+  "trigger": "scrub",
+  "cost": "medium",
+  "webgl": 0,
+  "pages": ["software"],
+  "look": "The hero starts with the name beside the assembled CRT. Scrolling lifts the copy, moves the monitor to the middle, opens the case, and fades in the page's own stats, projects, services, study, languages, and availability line around it.",
+  "reduced": "The assembled frame stands with the hero copy, one screen tall. Same without script, and when the visitor asks for less data.",
+  "phone": "The same scrub, the name stacked above the monitor, one decoded frame at a time.",
+  "maxPerPage": 1,
+  "weight": 2,
+  "needs": {
+    "media": "assets/crt/f000.webp through f095.webp, transparent background"
+  },
+  "avoidWith": [],
+  "states": {
+    "start": { "see": true, "wait": 0 },
+    "middle": { "see": true, "wait": 0 },
+    "end": { "see": true, "wait": 0 }
+  }
+}

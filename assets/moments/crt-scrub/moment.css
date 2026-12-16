@@ -1,0 +1,4 @@
+/* The hero layout lives in index.html so the opening paints with no script.
+   If the module fails, drop the tall track and leave the assembled frame with the copy. */
+html.crt-scrub .hero.mo-safe { min-height: 100svh; }
+html.crt-scrub .hero.mo-safe .hero__pin { position: relative; top: auto; }
