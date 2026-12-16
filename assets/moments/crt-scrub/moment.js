@@ -74,21 +74,31 @@ export default function (root, opts, lib) {
     let dh = cr > ir ? h : w / ir;
     const sw = dw * (SUB.x1 - SUB.x0);
     const sh = dh * (SUB.y1 - SUB.y0);
-    const pad = 0.05;
+    const pad = 0.04;
     const z = Math.min((w * (1 - pad * 2)) / sw, (h * (1 - pad * 2)) / sh);
     dw *= z; dh *= z;
     const subCx = ((SUB.x0 + SUB.x1) / 2 - 0.5) * dw;
     const subCy = ((SUB.y0 + SUB.y1) / 2 - 0.5) * dh;
-    if (fill) { ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#07080f'; ctx.fillRect(0, 0, w, h); }
+    if (fill) ctx.clearRect(0, 0, w, h);
     ctx.drawImage(im, (w - dw) / 2 - subCx, (h - dh) / 2 - subCy, dw, dh);
+  }
+
+  /* phones keep every other frame, about half the bytes, and only fetch near the playhead */
+  function stride() { return phoneQ.matches ? 2 : 1; }
+  function quantize(i) {
+    const s = stride();
+    const n = Math.max(0, Math.min(COUNT - 1, i));
+    if (s === 1 || n >= COUNT - 1) return n;
+    return n - (n % s);
   }
 
   function show(p) {
     if (!size()) return;
+    const s = stride();
     const x = Math.min(COUNT - 1, Math.max(0, p * (COUNT - 1)));
-    const i0 = Math.floor(x);
-    const i1 = Math.min(COUNT - 1, i0 + 1);
-    const f = x - i0;
+    const i0 = Math.min(COUNT - 1, Math.floor(x / s) * s);
+    const i1 = Math.min(COUNT - 1, i0 + s);
+    const f = i1 === i0 ? 0 : (x - i0) / (i1 - i0);
     const a = frames[i0], b = frames[i1];
     if (a && b && i0 !== i1 && f > 0) {
       blit(a, true);
@@ -103,17 +113,26 @@ export default function (root, opts, lib) {
 
   function nextIndex() {
     if (quiet) return (!frames[0] && !pending.has(0) && !failed.has(0)) ? 0 : -1;
-    if (!frames[want] && !pending.has(want) && !failed.has(want)) return want;
-    for (let step = 16; step >= 1; step = Math.floor(step / 2)) {
-      for (let i = 0; i < COUNT; i += step) {
-        if (!frames[i] && !pending.has(i) && !failed.has(i)) return i;
+    const s = stride();
+    const list = [];
+    const push = (i) => {
+      i = quantize(i);
+      if (frames[i] || pending.has(i) || failed.has(i) || list.includes(i)) return;
+      list.push(i);
+    };
+    push(want);
+    push(0);
+    for (let d = s; d <= s * (phoneQ.matches ? 5 : 8); d += s) { push(want + d); push(want - d); }
+    if (!phoneQ.matches) {
+      for (let step = 16; step >= 1; step = Math.floor(step / 2)) {
+        for (let i = 0; i < COUNT; i += step) push(i);
       }
-    }
-    return -1;
+    } else if (want > COUNT * 0.4) push(COUNT - 1);
+    return list[0] ?? -1;
   }
 
   function pump() {
-    const cap = quiet ? 1 : 4;
+    const cap = quiet ? 1 : (phoneQ.matches ? 3 : 4);
     while (pending.size < cap) {
       const index = nextIndex();
       if (index < 0) return;
@@ -140,26 +159,29 @@ export default function (root, opts, lib) {
 
   function place(p) {
     lastP = p;
-    const intro = 1 - smooth(0.02, 0.20, p);
-    const focus = smooth(0.12, 0.46, p);
-    const open = smooth(0.34, 0.84, p);
-    const revealed = smooth(0.52, 0.74, p);
+    const intro = 1 - smooth(0.04, 0.18, p);
+    const focus = smooth(0.05, 0.28, p);
+    const open = smooth(0.18, 0.58, p);
+    const revealed = smooth(0.28, 0.46, p);
     lastOpen = open;
-    want = Math.round(Math.min(COUNT - 1, Math.max(0, open * (COUNT - 1))));
+    want = quantize(Math.round(Math.min(COUNT - 1, Math.max(0, open * (COUNT - 1)))));
 
-    if (pin && slot) {
-      const pr = pin.getBoundingClientRect();
+    const pr = pin ? pin.getBoundingClientRect() : null;
+    const heroBox = root.getBoundingClientRect();
+    const remain = heroBox.bottom - innerHeight;
+    const exit = remain < 80 ? Math.min(1, (80 - Math.max(remain, 0)) / 80) : 0;
+
+    if (pin && slot && pr) {
       const sr = slot.getBoundingClientRect();
-      const phone = phoneQ.matches;
-      const hr = !phone && hole ? hole.getBoundingClientRect() : null;
+      const hr = hole ? hole.getBoundingClientRect() : null;
       let tx, ty, tw, th;
-      if (hr && hr.width > 80 && hr.height > 140) {
+      if (hr && hr.width > 40 && hr.height > 48) {
         tx = hr.left; ty = hr.top; tw = hr.width; th = hr.height;
       } else {
-        tw = Math.min(pr.width - 12, 520);
-        th = Math.max(170, Math.min(pr.height * 0.32, 260));
+        tw = Math.min(pr.width * 0.42, 620);
+        th = Math.min(pr.height * 0.56, 520);
         tx = pr.left + (pr.width - tw) / 2;
-        ty = pr.top + 52;
+        ty = pr.top + (pr.height - th) / 2;
       }
       const x = sr.left + (tx - sr.left) * focus;
       const y = sr.top + (ty - sr.top) * focus;
@@ -167,12 +189,13 @@ export default function (root, opts, lib) {
       stage.style.top = (y - pr.top) + 'px';
       stage.style.width = (sr.width + (tw - sr.width) * focus) + 'px';
       stage.style.height = (sr.height + (th - sr.height) * focus) + 'px';
+      stage.style.opacity = (1 - exit).toFixed(3);
     }
 
     if (text) {
       if (p > 0.012) {
         text.style.opacity = intro.toFixed(3);
-        text.style.transform = 'translateY(' + ((1 - intro) * -48).toFixed(1) + 'px)';
+        text.style.transform = 'translateY(' + ((1 - intro) * -36).toFixed(1) + 'px)';
         text.inert = intro < 0.2;
       } else {
         text.style.opacity = '';
@@ -181,15 +204,17 @@ export default function (root, opts, lib) {
       }
     }
 
+    const reveal = Math.min(1, revealed * 1.15) * (1 - exit);
     notes.forEach((el, i) => {
-      const t = smooth(i * 0.12, 0.55 + i * 0.1, revealed);
+      const t = smooth(i * 0.08, 0.42 + i * 0.12, reveal);
       el.style.opacity = t.toFixed(3);
-      el.style.transform = 'translateY(' + ((1 - t) * 14).toFixed(1) + 'px)';
+      el.style.transform = 'translateY(' + ((1 - t) * 10).toFixed(1) + 'px)';
     });
     if (notesRoot) {
-      const on = revealed > 0.08;
+      const on = reveal > 0.06 && exit < 0.92;
       notesRoot.classList.toggle('is-on', on);
       notesRoot.setAttribute('aria-hidden', on ? 'false' : 'true');
+      notesRoot.style.opacity = (exit > 0 ? (1 - exit) : 1).toFixed(3);
     }
     show(open);
     pump();

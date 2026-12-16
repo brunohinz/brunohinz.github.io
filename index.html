@@ -44,6 +44,8 @@ var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='pt'?'pt
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:0;scroll-behavior:auto;background:var(--bg);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(assets/doodle.svg) 0 0/540px 540px repeat;opacity:.9}
+main,footer.closing{position:relative;z-index:1}
 [data-lang=en] [lang=pt-BR],[data-lang=pt] [lang=en]{display:none!important}
 a{color:var(--cy);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
@@ -97,8 +99,8 @@ h3{font:600 1.4375rem/1.25 "Schibsted Grotesk",system-ui,sans-serif;letter-spaci
 /* hero — first screen is the name beside the CRT. Scrolling lifts the copy,
    brings the monitor to the middle, opens it, and shows facts already on the page. */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero{padding:0;background:var(--bg)}
-.hero__pin{position:relative;z-index:1;display:flex;align-items:center;box-sizing:border-box;height:100svh;height:100dvh;padding:calc(var(--nav) + 20px) 0 22px;background:var(--bg)}
+.hero{padding:0;background:transparent}
+.hero__pin{position:relative;z-index:1;display:flex;align-items:center;box-sizing:border-box;height:100svh;height:100dvh;padding:calc(var(--nav) + 20px) 0 22px;background:transparent}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,40px);align-items:center;width:min(1180px,calc(100% - 2 * var(--g)))}
 .hero-text{position:relative;z-index:4;text-align:left}
 .hero h1{margin:0;font:400 clamp(2.4rem,4.5vw,4.25rem)/1.02 "Michroma","Schibsted Grotesk",sans-serif;color:var(--core);letter-spacing:-.01em;text-shadow:0 0 2px #fff,0 0 10px var(--mag),0 0 24px var(--mag),0 0 52px rgba(255,47,209,.55)}
@@ -132,27 +134,39 @@ html.crt-scrub .hero.is-live .crt__notes.is-on{visibility:visible}
 .crt__side li::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;background:var(--mag);box-shadow:0 0 8px var(--mag);vertical-align:middle}
 .crt__fact{margin:0 0 4px;font-size:1.0625rem;font-weight:600;line-height:1.35;color:#fff}
 .crt__beat{grid-column:1 / -1;grid-row:3;margin:0;text-align:center;font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:650;line-height:1.3;color:#bff8ff;text-shadow:0 0 10px var(--cy),0 0 22px rgba(34,232,255,.7)}
-html.crt-scrub .hero{min-height:280svh}
+html.crt-scrub .hero{min-height:210svh}
 html.crt-scrub .hero__pin{position:sticky;top:0}
 @media(max-width:959px){
   .hero__pin{align-items:center;padding:calc(var(--nav) + 12px) 0 16px}
   .hero__grid{grid-template-columns:minmax(0,1fr);gap:4px}
   .crt__slot{height:min(40vh,320px);min-height:200px;width:100%}
-  html.crt-scrub .hero{min-height:240svh}
-  .crt__notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:6px 12px;top:40%;bottom:6px;padding:0 var(--g) max(6px,env(safe-area-inset-bottom));overflow:hidden}
-  .crt__stats{grid-column:1 / -1;grid-row:1;gap:8px}
-  .crt__stats b{font-size:1.7rem}
-  .crt__stats [lang]{font-size:.8125rem}
-  .crt__projects{grid-column:1;grid-row:2;max-width:none;align-self:start;justify-self:stretch;padding:0;background:none}
-  .crt__side{grid-column:2;grid-row:2;max-width:none;align-self:start;justify-self:stretch;padding:0;background:none}
-  .crt__hole{display:none}
-  .crt__projects>a,.crt__side li{margin-bottom:3px}
-  .crt__projects b{font-size:1.02rem}
-  .crt__side li,.crt__fact{font-size:1rem}
-  .crt__projects [lang]{font-size:.9rem}
-  .crt__h{margin-bottom:6px;font-size:.72rem}
-  .crt__side .crt__h{margin-top:6px}
-  .crt__beat{grid-column:1 / -1;grid-row:3;font-size:1.05rem;text-align:left}
+  html.crt-scrub .hero{min-height:188svh}
+  .crt__notes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(72px,1fr) auto auto;gap:4px 10px;top:var(--nav);bottom:2px;padding:2px var(--g) 4px;overflow:visible}
+  .crt__stats{grid-column:1 / -1;grid-row:1;gap:6px}
+  .crt__stats b{font-size:1.65rem}
+  .crt__stats [lang]{font-size:.875rem}
+  .crt__hole{display:block;grid-column:1 / -1;grid-row:2;min-height:72px}
+  .crt__projects{grid-column:1;grid-row:3;max-width:none;align-self:start;justify-self:stretch;padding:0;background:none}
+  .crt__side{grid-column:2;grid-row:3;max-width:none;align-self:start;justify-self:stretch;padding:0;background:none}
+  .crt__projects>a,.crt__side li{margin-bottom:2px}
+  .crt__projects b{font-size:1rem;overflow-wrap:anywhere}
+  .crt__side li,.crt__fact{font-size:.9375rem}
+  .crt__projects [lang]{font-size:.875rem;line-height:1.25}
+  .crt__h{margin-bottom:2px;font-size:.95rem}
+  .crt__h a{position:relative;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+  .crt__side .crt__h{margin-top:2px}
+  .crt__beat{grid-column:1 / -1;grid-row:4;font-size:1rem;text-align:left}
+}
+@media(max-width:959px) and (max-height:760px){
+  .crt__notes{gap:2px 8px}
+  .crt__stats{gap:4px}
+  .crt__stats b{font-size:1.4rem}
+  .crt__stats [lang]{font-size:.8125rem;line-height:1.2}
+  .crt__projects>a,.crt__side li{margin-bottom:1px}
+  .crt__projects b{font-size:.95rem;line-height:1.15}
+  .crt__projects [lang]{font-size:.8125rem;line-height:1.15}
+  .crt__side li,.crt__fact{font-size:.875rem;line-height:1.2}
+  .crt__beat{font-size:.9375rem;line-height:1.25}
 }
 @media(max-width:639px){
   .hero h1{font-size:2.35rem}
@@ -350,8 +364,6 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
         <p class="lead" lang="pt-BR">Faço as telas em que as pessoas trabalham o dia inteiro, e os scripts que mantêm os números certos.</p>
         <p lang="en">I spent a year negotiating payment agreements before I wrote code for a living, so I know what an operator needs from a dashboard at 5 pm on the last day of the month. In my own time I build operating systems with interfaces drawn in characters and neon.</p>
         <p lang="pt-BR">Passei um ano negociando acordos de pagamento antes de programar profissionalmente, então sei o que um operador precisa de um dashboard às 17h do último dia do mês. No tempo livre crio sistemas operacionais com interfaces desenhadas em caracteres e neon.</p>
-        <p class="open" lang="en">Open to junior developer roles and freelance projects.</p>
-        <p class="open" lang="pt-BR">Disponível para vagas de desenvolvedor júnior e projetos freelance.</p>
       </div>
       <aside class="hud c status" aria-label="Quick facts">
         <p class="clock"><b class="now">--:--</b><span><span lang="en">in Piraquara, Brazil (UTC−3)</span><span lang="pt-BR">em Piraquara, Brasil (UTC−3)</span></span></p>
