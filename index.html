@@ -94,36 +94,59 @@ h3{font:600 1.4375rem/1.25 "Schibsted Grotesk",system-ui,sans-serif;letter-spaci
   .links a{font:400 1.5rem/1.2 "Michroma","Schibsted Grotesk",sans-serif;min-height:64px;border-bottom:1px solid var(--edge)}
 }
 
-/* hero — the name and the CRT are one opening. Scrolling (html.crt-scrub) pins that pair and opens the case. */
+/* hero — first screen is the name beside the CRT. Scrolling lifts the copy,
+   brings the monitor to the middle, opens it, and shows facts already on the page. */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero{padding:0;background:var(--bg)}
 .hero__pin{position:relative;z-index:1;display:flex;align-items:center;box-sizing:border-box;height:100svh;height:100dvh;padding:calc(var(--nav) + 20px) 0 22px;background:var(--bg)}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,40px);align-items:center;width:min(1180px,calc(100% - 2 * var(--g)))}
-.hero-text{text-align:left}
+.hero-text{position:relative;z-index:4;text-align:left}
 .hero h1{margin:0;font:400 clamp(2.4rem,4.5vw,4.25rem)/1.02 "Michroma","Schibsted Grotesk",sans-serif;color:var(--core);letter-spacing:-.01em;text-shadow:0 0 2px #fff,0 0 10px var(--mag),0 0 24px var(--mag),0 0 52px rgba(255,47,209,.55)}
 .hero h1 .name{display:block}
 .hero h1 .role{display:block;margin:14px 0 0;max-width:22em;font-size:clamp(.95rem,1.5vw,1.25rem);line-height:1.3;letter-spacing:.04em;color:#dffcff;text-shadow:0 0 8px var(--cy),0 0 22px var(--cy)}
 .hero__lead{margin:14px 0 0;max-width:38em;font-size:1.0625rem;line-height:1.5;color:var(--ink)}
 .hero .lk{justify-content:flex-start;margin-top:18px}
-.crt__stage{position:relative;height:min(70vh,640px);min-height:260px;background:transparent}
+.crt__slot{height:min(70vh,640px);min-height:260px}
+.crt__stage{position:relative;height:100%;min-height:0;background:transparent}
 .crt__still,.crt__view{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
-html.crt-scrub .hero{min-height:190svh}
+html.crt-scrub .hero.is-live .crt__stage{position:absolute;z-index:1;margin:0;pointer-events:none}
+.crt__notes{position:absolute;z-index:2;left:0;right:0;top:calc(var(--nav) + 8px);bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) min(620px,42vw) minmax(0,1fr);grid-template-rows:1fr auto auto;align-items:center;column-gap:22px;row-gap:10px;padding:0 max(var(--g),calc((100% - 1180px) / 2));pointer-events:none;visibility:hidden}
+html.crt-scrub .hero.is-live .crt__notes.is-on{visibility:visible}
+.crt__notes.is-on a{pointer-events:auto}
+.crt__note{display:block;max-width:24ch;color:var(--ink);text-decoration:none}
+.crt__note .k{display:block;margin-bottom:2px;font:500 .75rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--cy)}
+.crt__note b{display:block;font-weight:600;font-size:1rem;color:var(--ink)}
+.crt__note [lang]{display:block;color:var(--mut);font-size:.9375rem;line-height:1.35}
+.crt__note.n1{grid-column:1;grid-row:1;justify-self:end;text-align:right}
+.crt__note.n2{grid-column:3;grid-row:1;justify-self:start}
+.crt__note.n3{grid-column:2;grid-row:2;justify-self:center;text-align:center}
+.crt__note.n1::after,.crt__note.n2::after{content:"";display:block;width:28px;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--cy),transparent)}
+.crt__note.n1::after{margin-left:auto;background:linear-gradient(90deg,transparent,var(--cy))}
+.crt__beat{grid-column:1 / -1;grid-row:3;margin:0;text-align:center;font-weight:600;color:#7ff3ff;text-shadow:0 0 12px rgba(34,232,255,.45)}
+html.crt-scrub .hero{min-height:280svh}
 html.crt-scrub .hero__pin{position:sticky;top:0}
 @media(max-width:959px){
   .hero__pin{align-items:center;padding:calc(var(--nav) + 12px) 0 16px}
   .hero__grid{grid-template-columns:minmax(0,1fr);gap:4px}
-  .crt__stage{height:min(40vh,320px);min-height:200px;width:100%}
+  .crt__slot{height:min(40vh,320px);min-height:200px;width:100%}
+  html.crt-scrub .hero{min-height:240svh}
+  .crt__notes{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:8px;top:auto;bottom:12px;padding:0 var(--g) max(12px,env(safe-area-inset-bottom))}
+  .crt__note,.crt__note.n1,.crt__note.n2,.crt__note.n3{max-width:none;text-align:left;justify-self:stretch}
+  .crt__note.n1::after,.crt__note.n2::after{display:none}
+  .crt__beat{text-align:left}
 }
 @media(max-width:639px){
-  html.crt-scrub .hero{min-height:160svh}
   .hero h1{font-size:2.35rem}
   .hero__lead{font-size:1rem}
   .hero .lk{flex-direction:column}
   .hero .lk .btn{width:100%}
+  .crt__note b{font-size:.9375rem}
+  .crt__note [lang],.crt__beat{font-size:.875rem}
 }
 @media(prefers-reduced-motion:reduce){
   html.crt-scrub .hero{min-height:100svh}
   html.crt-scrub .hero__pin{position:relative;top:auto}
+  .crt__notes{display:none}
 }
 
 /* about */
@@ -228,7 +251,7 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
 </style>
 </head>
 <body>
-<!-- deal: kind software (personal portfolio, kept neon on request) · palette: the client's own neon (magenta, cyan, amber) on night · type Michroma titles + Schibsted Grotesk text + JetBrains Mono (user pick) · hero: name beside the CRT, scroll opens the case · moment: crt-scrub (the hero), counter-rolls (about) · nav-cards style bar, footer-dark close -->
+<!-- deal: kind software (personal portfolio, kept neon on request) · palette: the client's own neon (magenta, cyan, amber) on night · type Michroma titles + Schibsted Grotesk text + JetBrains Mono (user pick) · hero: name beside the CRT, scroll centers and opens it, facts already on the page appear around it · moment: crt-scrub (the hero), counter-rolls (about) · nav-cards style bar, footer-dark close -->
 <header class="nav">
   <div class="wrap">
     <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="pt-BR">Pular para o conteúdo</span></a>
@@ -261,10 +284,18 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
           <a class="btn c" href="#projects"><span lang="en">See the projects</span><span lang="pt-BR">Ver os projetos</span></a>
         </div>
       </div>
-      <div class="crt__stage hero__media" role="img" aria-labelledby="crt-d">
-        <img class="crt__still" src="assets/crt/f000.webp" alt="" width="1280" height="720" decoding="async">
-        <p id="crt-d" class="sr"><span lang="en">A CRT monitor, assembled, then opened into its parts</span><span lang="pt-BR">Um monitor CRT, montado e depois aberto em suas peças</span></p>
+      <div class="crt__slot">
+        <div class="crt__stage hero__media" role="img" aria-labelledby="crt-d">
+          <img class="crt__still" src="assets/crt/f000.webp" alt="" width="1280" height="720" decoding="async">
+          <p id="crt-d" class="sr"><span lang="en">A CRT monitor, assembled, then opened into its parts</span><span lang="pt-BR">Um monitor CRT, montado e depois aberto em suas peças</span></p>
+        </div>
       </div>
+    </div>
+    <div class="crt__notes" aria-hidden="true">
+      <a class="crt__note n1" href="#projects"><span class="k">01</span><b>Carteira de Acordos</b><span lang="en">Payment agreements dashboard</span><span lang="pt-BR">Dashboard de acordos financeiros</span></a>
+      <a class="crt__note n2" href="#systems"><span class="k">02</span><b>NeonOS</b><span lang="en">8 ASCII effects in the NeonOS engine</span><span lang="pt-BR">8 efeitos ASCII no motor do NeonOS</span></a>
+      <a class="crt__note n3" href="#tools"><span class="k">03</span><b>task-api-docker</b><span lang="en">A REST API with tests and Docker</span><span lang="pt-BR">API REST com testes e Docker</span></a>
+      <p class="crt__beat"><span lang="en">Open to junior developer roles and freelance projects.</span><span lang="pt-BR">Disponível para vagas de desenvolvedor júnior e projetos freelance.</span></p>
     </div>
   </div>
 </section>

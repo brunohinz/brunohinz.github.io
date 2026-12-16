@@ -7,7 +7,7 @@
   "cost": "medium",
   "webgl": 0,
   "pages": ["software"],
-  "look": "The hero pins the name beside the CRT. Scrolling opens the case from assembled to exploded, then the whole opening hands off into About.",
+  "look": "The hero starts with the name beside the assembled CRT. Scrolling lifts the copy, moves the monitor to the middle, opens the case, and fades in three project facts plus the availability line already written on the page.",
   "reduced": "The assembled frame stands with the hero copy, one screen tall. Same without script, and when the visitor asks for less data.",
   "phone": "The same scrub, the name stacked above the monitor, one decoded frame at a time.",
   "maxPerPage": 1,

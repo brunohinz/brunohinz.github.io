@@ -1,9 +1,11 @@
 /*
-  crt-scrub - the opening. The hero pins the name beside the CRT and scrolling opens the
-  case from assembled to exploded. 96 webp frames sampled across the 10s transition.
-  The flat background is transparent so the page night (#07080f) shows through.
-  Reduced motion, save-data, and no script: the assembled frame stands with the hero
-  copy, one screen, and the tall track is not there.
+  crt-scrub - the opening. First screen: the name beside the assembled CRT.
+  Scrolling lifts that copy, glides the monitor to the middle, grows it, and opens
+  the case. Facts already written on the page then appear around it.
+  96 webp frames sampled across the 10s transition. The flat background is
+  transparent so the page night (#07080f) shows through.
+  Reduced motion, save-data, and no script: the assembled frame stays beside the
+  copy, one screen, and the notes stay hidden.
   Runs on a phone (export phone): one decoded frame on the canvas at a time.
 */
 export const phone = true;
@@ -34,9 +36,18 @@ export default function (root, opts, lib) {
   const frames = new Array(COUNT);
   const pending = new Set();
   const failed = new Set();
+  const pin = root.querySelector('.hero__pin');
+  const slot = root.querySelector('.crt__slot');
+  const text = root.querySelector('.hero-text');
+  const notesRoot = root.querySelector('.crt__notes');
+  const notes = notesRoot ? [...notesRoot.children] : [];
+  const phoneQ = matchMedia('(max-width: 959px)');
+  const smooth = lib.ease.smooth;
+
   let dead = false;
   let want = 0;
   let lastP = 0;
+  let lastOpen = 0;
   let bw = 0, bh = 0;
 
   const url = i => new URL('f' + String(i).padStart(3, '0') + '.webp', BASE).href;
@@ -113,7 +124,7 @@ export default function (root, opts, lib) {
         pending.delete(index);
         if (dead) return;
         frames[index] = im;
-        show(lastP);
+        show(lastOpen);
         pump();
       }, () => {
         pending.delete(index);
@@ -124,25 +135,78 @@ export default function (root, opts, lib) {
   }
 
   if (still.complete && still.naturalWidth) frames[0] = still;
-  else still.addEventListener('load', () => { if (!dead) { frames[0] = still; show(lastP); } }, { once: true });
+  else still.addEventListener('load', () => { if (!dead) { frames[0] = still; show(lastOpen); } }, { once: true });
 
-  function onResize() { bw = 0; show(lastP); }
+  function place(p) {
+    lastP = p;
+    const intro = 1 - smooth(0.02, 0.20, p);
+    const focus = smooth(0.12, 0.46, p);
+    const open = smooth(0.34, 0.84, p);
+    const revealed = smooth(0.52, 0.74, p);
+    lastOpen = open;
+    want = Math.round(Math.min(COUNT - 1, Math.max(0, open * (COUNT - 1))));
+
+    if (pin && slot) {
+      const pr = pin.getBoundingClientRect();
+      const sr = slot.getBoundingClientRect();
+      const phone = phoneQ.matches;
+      const reserve = phone ? 210 : 148;
+      const tw = phone ? Math.min(pr.width - 28, 440) : Math.min(pr.width * 0.42, 620);
+      const maxH = Math.max(150, pr.height - reserve - (phone ? 28 : 64));
+      const th = phone ? Math.min(pr.height * 0.34, 270, maxH) : Math.min(pr.height * 0.56, 520, maxH);
+      const tx = pr.left + (pr.width - tw) / 2;
+      const ty = phone ? pr.top + Math.max(56, pr.height * 0.09) : pr.top + Math.max(68, (pr.height - th - reserve) * 0.46);
+      const x = sr.left + (tx - sr.left) * focus;
+      const y = sr.top + (ty - sr.top) * focus;
+      stage.style.left = (x - pr.left) + 'px';
+      stage.style.top = (y - pr.top) + 'px';
+      stage.style.width = (sr.width + (tw - sr.width) * focus) + 'px';
+      stage.style.height = (sr.height + (th - sr.height) * focus) + 'px';
+    }
+
+    if (text) {
+      if (p > 0.012) {
+        text.style.opacity = intro.toFixed(3);
+        text.style.transform = 'translateY(' + ((1 - intro) * -48).toFixed(1) + 'px)';
+        text.inert = intro < 0.2;
+      } else {
+        text.style.opacity = '';
+        text.style.transform = '';
+        text.inert = false;
+      }
+    }
+
+    notes.forEach((el, i) => {
+      const t = smooth(i * 0.12, 0.55 + i * 0.1, revealed);
+      el.style.opacity = t.toFixed(3);
+      el.style.transform = 'translateY(' + ((1 - t) * 14).toFixed(1) + 'px)';
+    });
+    if (notesRoot) {
+      const on = revealed > 0.08;
+      notesRoot.classList.toggle('is-on', on);
+      notesRoot.setAttribute('aria-hidden', on ? 'false' : 'true');
+    }
+    show(open);
+    pump();
+  }
+
+  function onResize() { bw = 0; if (root.classList.contains('is-live')) place(lastP); else show(0); }
   addEventListener('resize', onResize);
 
   let scrub = null;
   let giveUp = 0;
   if (!quiet) {
-    function apply(p) {
-      lastP = p;
-      want = Math.round(Math.min(COUNT - 1, Math.max(0, p * (COUNT - 1))));
-      show(p);
-      pump();
-    }
-    scrub = lib.scrub(root, apply, { mode: 'hold', margin: '100% 0px' });
+    root.classList.add('is-live');
+    if (pin && stage.parentElement !== pin) pin.appendChild(stage);
+    place(0);
+    scrub = lib.scrub(root, place, { mode: 'hold', margin: '100% 0px' });
     const collapse = () => {
       html.classList.remove('crt-scrub');
       root.classList.remove('is-live');
       still.style.visibility = '';
+      if (slot && stage.parentElement !== slot) slot.appendChild(stage);
+      stage.style.left = stage.style.top = stage.style.width = stage.style.height = '';
+      if (text) { text.style.opacity = ''; text.style.transform = ''; text.inert = false; }
     };
     const watch = () => {
       giveUp = setTimeout(() => {
@@ -152,9 +216,8 @@ export default function (root, opts, lib) {
       }, 12000);
     };
     watch();
-  }
+  } else if (frames[0]) show(0);
 
-  if (frames[0]) show(0);
   pump();
 
   return {
@@ -165,6 +228,9 @@ export default function (root, opts, lib) {
       scrub?.destroy();
       canvas.remove();
       still.style.visibility = '';
+      if (slot && stage.parentElement !== slot) slot.appendChild(stage);
+      stage.style.left = stage.style.top = stage.style.width = stage.style.height = '';
+      if (text) { text.style.opacity = ''; text.style.transform = ''; text.inert = false; }
       root.classList.remove('is-live');
     },
   };
