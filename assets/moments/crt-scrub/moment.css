@@ -1,0 +1,4 @@
+/* Layout for the CRT section lives in index.html so the still frame paints with no script.
+   If the module fails, drop the tall track and leave the assembled frame at one screen. */
+html.crt-scrub .crt.mo-safe { min-height: 100svh; }
+html.crt-scrub .crt.mo-safe .crt__pin { position: relative; top: auto; bottom: auto; left: auto; width: auto; height: 100svh; height: 100dvh; }

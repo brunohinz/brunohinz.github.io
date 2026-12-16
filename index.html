@@ -31,12 +31,13 @@ var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l==='pt'?'pt
 </script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData))document.documentElement.classList.add('crt-scrub')</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js"><link rel="modulepreload" href="assets/moments/crt-scrub/moment.js">
 <style>
 /* VOICE  a rain-soaked night-city poster: loud signage, calm reading text
    COLOUR night #07080f, magenta #ff2fd1 leads, cyan #22e8ff supports, amber #ffc23d for depth (no violet); text #eef3ff, muted #a3adc8, panels #0e1020
    TYPE   Michroma for the name, section titles and nav; Schibsted Grotesk for text + JetBrains Mono for figures and labels (JetBrains Mono only inside the ASCII screens)
-   SCREENS hero 1 · about 1 · projects 1 · systems 1 · tools 1 · services 1 · experience 1 · contact+footer 1 (phones: --hm) */
+   SCREENS hero 1 · crt scrub · about 1 · projects 1 · systems 1 · tools 1 · services 1 · experience 1 · contact+footer 1 (phones: --hm) */
 :root{color-scheme:dark;--bg:#07080f;--panel:#07080f;--edge:#26304f;--ink:#eef3ff;--mut:#a3adc8;--mag:#ff2fd1;--cy:#22e8ff;--amb:#ffc23d;--core:#ffe6f9;
   --ease:cubic-bezier(.2,.8,.2,1);--action:var(--mag);--action-ink:#fff;--card:var(--panel);--line-strong:var(--edge);--r-btn:0;--s-2:8px;
   --nav:64px;--g:48px;--padt:120px;--padb:48px}
@@ -204,10 +205,24 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
 .legal p{margin:0;display:flex;align-items:center;min-height:44px}
 @media(max-width:780px){.ct{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:639px){footer.closing{--hm:2}.mail code{font-size:1.1875rem}}
+
+/* crt — scroll opens the monitor from assembled to exploded. One screen until html.crt-scrub (motion on). */
+.crt{padding:0;background:var(--bg)}
+.crt__pin{position:relative;height:100svh;height:100dvh;background:var(--bg);overflow:hidden}
+.crt__still,.crt__view{position:absolute;left:0;right:0;top:var(--nav);width:100%;height:calc(100% - var(--nav));object-fit:contain;background:transparent}
+.crt__meter{display:none;position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:2px;background:var(--edge);z-index:2;pointer-events:none}
+.crt__meter span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--cy),var(--mag))}
+html.crt-scrub .crt{min-height:280svh}
+html.crt-scrub .crt__pin{position:absolute;top:0;bottom:auto;left:0;width:100%;height:100dvh}
+html.crt-scrub .crt__pin.is-fixed{position:fixed;inset:0;width:auto;height:auto;z-index:1}
+html.crt-scrub .crt__pin.is-end{position:absolute;top:auto;bottom:0;left:0;width:100%;height:100dvh}
+.crt__pin.is-fixed .crt__meter,.crt__pin.is-end .crt__meter{display:block}
+@media(max-width:639px){html.crt-scrub .crt{min-height:210svh}.crt__still{transform:scale(1.32)}}
+@media(prefers-reduced-motion:reduce){html.crt-scrub .crt{min-height:100svh}html.crt-scrub .crt__pin,html.crt-scrub .crt__pin.is-fixed,html.crt-scrub .crt__pin.is-end{position:relative;inset:auto;width:auto;height:100svh;height:100dvh}.crt__meter,.crt__pin.is-fixed .crt__meter,.crt__pin.is-end .crt__meter{display:none}}
 </style>
 </head>
 <body>
-<!-- deal: kind software (personal portfolio, kept neon on request) · palette: the client's own neon (magenta, cyan, amber) on night · type Michroma titles + Schibsted Grotesk text + JetBrains Mono (user pick) · hero: statement-sign over the city scene · effect: canvas rain (pause button) · moment: counter-rolls (about) · nav-cards style bar, footer-dark close -->
+<!-- deal: kind software (personal portfolio, kept neon on request) · palette: the client's own neon (magenta, cyan, amber) on night · type Michroma titles + Schibsted Grotesk text + JetBrains Mono (user pick) · hero: statement-sign over the city scene · effect: canvas rain (pause button) · moment: crt-scrub (after the hero), counter-rolls (about) · nav-cards style bar, footer-dark close -->
 <header class="nav">
   <div class="wrap">
     <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="pt-BR">Pular para o conteúdo</span></a>
@@ -241,6 +256,14 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
       </div>
       <button class="pause" type="button" id="rainBtn"><span lang="en">Pause rain</span><span lang="pt-BR">Pausar chuva</span></button>
     </div>
+  </div>
+</section>
+
+<section class="crt" id="crt" data-moment="crt-scrub" aria-labelledby="crt-h" style="--h:1;--hm:1">
+  <h2 id="crt-h" class="sr"><span lang="en">A CRT monitor, assembled, then opened into its parts</span><span lang="pt-BR">Um monitor CRT, montado e depois aberto em suas peças</span></h2>
+  <div class="crt__pin">
+    <img class="crt__still" src="assets/crt/f000.webp" alt="" width="1280" height="720" decoding="async">
+    <div class="crt__meter" aria-hidden="true"><span></span></div>
   </div>
 </section>
 
