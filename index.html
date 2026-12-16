@@ -110,19 +110,28 @@ h3{font:600 1.4375rem/1.25 "Schibsted Grotesk",system-ui,sans-serif;letter-spaci
 .crt__stage{position:relative;height:100%;min-height:0;background:transparent}
 .crt__still,.crt__view{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
 html.crt-scrub .hero.is-live .crt__stage{position:absolute;z-index:1;margin:0;pointer-events:none}
-.crt__notes{position:absolute;z-index:2;left:0;right:0;top:calc(var(--nav) + 8px);bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) min(620px,42vw) minmax(0,1fr);grid-template-rows:1fr auto auto;align-items:center;column-gap:22px;row-gap:10px;padding:0 max(var(--g),calc((100% - 1180px) / 2));pointer-events:none;visibility:hidden}
+.crt__notes{position:absolute;z-index:2;left:0;right:0;top:calc(var(--nav) + 6px);bottom:14px;display:grid;grid-template-columns:minmax(240px,1fr) minmax(280px,38vw) minmax(240px,1fr);grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;column-gap:28px;row-gap:12px;padding:0 max(18px,calc((100% - 1280px) / 2));pointer-events:none;visibility:hidden}
 html.crt-scrub .hero.is-live .crt__notes.is-on{visibility:visible}
 .crt__notes.is-on a{pointer-events:auto}
-.crt__note{display:block;max-width:24ch;color:var(--ink);text-decoration:none}
-.crt__note .k{display:block;margin-bottom:2px;font:500 .75rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--cy)}
-.crt__note b{display:block;font-weight:600;font-size:1rem;color:var(--ink)}
-.crt__note [lang]{display:block;color:var(--mut);font-size:.9375rem;line-height:1.35}
-.crt__note.n1{grid-column:1;grid-row:1;justify-self:end;text-align:right}
-.crt__note.n2{grid-column:3;grid-row:1;justify-self:start}
-.crt__note.n3{grid-column:2;grid-row:2;justify-self:center;text-align:center}
-.crt__note.n1::after,.crt__note.n2::after{content:"";display:block;width:28px;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--cy),transparent)}
-.crt__note.n1::after{margin-left:auto;background:linear-gradient(90deg,transparent,var(--cy))}
-.crt__beat{grid-column:1 / -1;grid-row:3;margin:0;text-align:center;font-weight:600;color:#7ff3ff;text-shadow:0 0 12px rgba(34,232,255,.45)}
+.crt__stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
+.crt__stats b{display:block;font:500 clamp(2rem,3.4vw,2.75rem)/1 "JetBrains Mono",ui-monospace,monospace;color:var(--amb);text-shadow:0 0 16px rgba(255,194,61,.55)}
+.crt__stats p{margin:0;text-align:center}
+.crt__stats [lang]{display:block;margin:4px auto 0;color:var(--ink);font-size:1rem;line-height:1.3}
+.crt__projects{grid-column:1;grid-row:2;align-self:center;justify-self:end;text-align:left;max-width:36ch;padding-right:18px;background:linear-gradient(var(--cy),var(--cy)) right center/2px 78% no-repeat}
+.crt__hole{grid-column:2;grid-row:2}
+.crt__side{grid-column:3;grid-row:2;align-self:center;justify-self:start;max-width:36ch;padding-left:18px;background:linear-gradient(var(--mag),var(--mag)) left center/2px 78% no-repeat}
+.crt__h{margin:0 0 10px;font:400 .8rem/1.2 "Michroma","Schibsted Grotesk",sans-serif;letter-spacing:.04em;color:#dffcff;text-shadow:0 0 8px var(--cy),0 0 18px rgba(34,232,255,.65)}
+.crt__h a{color:inherit;text-decoration:none;text-shadow:inherit}
+.crt__side .crt__h{margin-top:16px}
+.crt__side .crt__h:first-child{margin-top:0}
+.crt__projects>a,.crt__side li{display:block;margin:0 0 9px;color:#fff;text-decoration:none}
+.crt__projects b{display:block;font-size:1.2rem;font-weight:650;line-height:1.2;color:#fff;text-shadow:0 0 10px rgba(255,47,209,.45)}
+.crt__projects [lang]{display:block;margin-top:1px;color:var(--ink);font-size:1rem;line-height:1.3}
+.crt__side ul{list-style:none;margin:0;padding:0}
+.crt__side li{font-size:1.0625rem;font-weight:600;line-height:1.25}
+.crt__side li::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;background:var(--mag);box-shadow:0 0 8px var(--mag);vertical-align:middle}
+.crt__fact{margin:0 0 4px;font-size:1.0625rem;font-weight:600;line-height:1.35;color:#fff}
+.crt__beat{grid-column:1 / -1;grid-row:3;margin:0;text-align:center;font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:650;line-height:1.3;color:#bff8ff;text-shadow:0 0 10px var(--cy),0 0 22px rgba(34,232,255,.7)}
 html.crt-scrub .hero{min-height:280svh}
 html.crt-scrub .hero__pin{position:sticky;top:0}
 @media(max-width:959px){
@@ -130,18 +139,26 @@ html.crt-scrub .hero__pin{position:sticky;top:0}
   .hero__grid{grid-template-columns:minmax(0,1fr);gap:4px}
   .crt__slot{height:min(40vh,320px);min-height:200px;width:100%}
   html.crt-scrub .hero{min-height:240svh}
-  .crt__notes{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:8px;top:auto;bottom:12px;padding:0 var(--g) max(12px,env(safe-area-inset-bottom))}
-  .crt__note,.crt__note.n1,.crt__note.n2,.crt__note.n3{max-width:none;text-align:left;justify-self:stretch}
-  .crt__note.n1::after,.crt__note.n2::after{display:none}
-  .crt__beat{text-align:left}
+  .crt__notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:6px 12px;top:40%;bottom:6px;padding:0 var(--g) max(6px,env(safe-area-inset-bottom));overflow:hidden}
+  .crt__stats{grid-column:1 / -1;grid-row:1;gap:8px}
+  .crt__stats b{font-size:1.7rem}
+  .crt__stats [lang]{font-size:.8125rem}
+  .crt__projects{grid-column:1;grid-row:2;max-width:none;align-self:start;justify-self:stretch;padding:0;background:none}
+  .crt__side{grid-column:2;grid-row:2;max-width:none;align-self:start;justify-self:stretch;padding:0;background:none}
+  .crt__hole{display:none}
+  .crt__projects>a,.crt__side li{margin-bottom:3px}
+  .crt__projects b{font-size:1.02rem}
+  .crt__side li,.crt__fact{font-size:1rem}
+  .crt__projects [lang]{font-size:.9rem}
+  .crt__h{margin-bottom:6px;font-size:.72rem}
+  .crt__side .crt__h{margin-top:6px}
+  .crt__beat{grid-column:1 / -1;grid-row:3;font-size:1.05rem;text-align:left}
 }
 @media(max-width:639px){
   .hero h1{font-size:2.35rem}
   .hero__lead{font-size:1rem}
   .hero .lk{flex-direction:column}
   .hero .lk .btn{width:100%}
-  .crt__note b{font-size:.9375rem}
-  .crt__note [lang],.crt__beat{font-size:.875rem}
 }
 @media(prefers-reduced-motion:reduce){
   html.crt-scrub .hero{min-height:100svh}
@@ -292,9 +309,33 @@ footer.closing>.wrap{flex:1;display:flex;flex-direction:column;justify-content:s
       </div>
     </div>
     <div class="crt__notes" aria-hidden="true">
-      <a class="crt__note n1" href="#projects"><span class="k">01</span><b>Carteira de Acordos</b><span lang="en">Payment agreements dashboard</span><span lang="pt-BR">Dashboard de acordos financeiros</span></a>
-      <a class="crt__note n2" href="#systems"><span class="k">02</span><b>NeonOS</b><span lang="en">8 ASCII effects in the NeonOS engine</span><span lang="pt-BR">8 efeitos ASCII no motor do NeonOS</span></a>
-      <a class="crt__note n3" href="#tools"><span class="k">03</span><b>task-api-docker</b><span lang="en">A REST API with tests and Docker</span><span lang="pt-BR">API REST com testes e Docker</span></a>
+      <div class="crt__stats">
+        <p><b>5</b><span lang="en">public projects on GitHub</span><span lang="pt-BR">projetos públicos no GitHub</span></p>
+        <p><b>8</b><span lang="en">ASCII effects in the NeonOS engine</span><span lang="pt-BR">efeitos ASCII no motor do NeonOS</span></p>
+        <p><b>2</b><span lang="en">course projects ranked first at PUCPR</span><span lang="pt-BR">projetos de disciplina em 1º lugar na PUCPR</span></p>
+      </div>
+      <div class="crt__projects">
+        <p class="crt__h"><a href="#projects"><span lang="en">Projects</span><span lang="pt-BR">Projetos</span></a></p>
+        <a href="#projects"><b>Carteira de Acordos</b><span lang="en">Payment agreements dashboard</span><span lang="pt-BR">Dashboard de acordos financeiros</span></a>
+        <a href="#systems"><b>NeonOS</b><span lang="en">An operating system with a cyberpunk interface</span><span lang="pt-BR">Sistema operacional com interface cyberpunk</span></a>
+        <a href="#systems"><b>CharOS</b><span lang="en">A gaming system drawn in characters</span><span lang="pt-BR">Sistema para jogos desenhado em caracteres</span></a>
+        <a href="#tools"><b>task-api-docker</b><span lang="en">A REST API with tests and Docker</span><span lang="pt-BR">API REST com testes e Docker</span></a>
+        <a href="#tools"><b>pdf-to-excel-extractor</b><span lang="en">Invoice PDFs to Excel, with the math checked</span><span lang="pt-BR">Faturas em PDF para Excel, com as contas conferidas</span></a>
+      </div>
+      <div class="crt__hole" aria-hidden="true"></div>
+      <div class="crt__side">
+        <p class="crt__h"><a href="#services"><span lang="en">Services</span><span lang="pt-BR">Serviços</span></a></p>
+        <ul>
+          <li><span lang="en">Websites for small businesses</span><span lang="pt-BR">Sites para pequenos negócios</span></li>
+          <li><span lang="en">Dashboards and admin panels</span><span lang="pt-BR">Dashboards e painéis</span></li>
+          <li><span lang="en">Automation and data extraction</span><span lang="pt-BR">Automação e extração de dados</span></li>
+          <li><span lang="en">APIs and back-end</span><span lang="pt-BR">APIs e back-end</span></li>
+        </ul>
+        <p class="crt__h"><a href="#about"><span lang="en">Study</span><span lang="pt-BR">Formação</span></a></p>
+        <p class="crt__fact"><span lang="en">Information Systems, PUCPR, 2025 to 2028</span><span lang="pt-BR">Sistemas de Informação, PUCPR, 2025 a 2028</span></p>
+        <p class="crt__h"><a href="#about"><span lang="en">Languages</span><span lang="pt-BR">Idiomas</span></a></p>
+        <p class="crt__fact"><span lang="en">Portuguese, English (fluent), Italian (basic)</span><span lang="pt-BR">Português, inglês (fluente), italiano (básico)</span></p>
+      </div>
       <p class="crt__beat"><span lang="en">Open to junior developer roles and freelance projects.</span><span lang="pt-BR">Disponível para vagas de desenvolvedor júnior e projetos freelance.</span></p>
     </div>
   </div>

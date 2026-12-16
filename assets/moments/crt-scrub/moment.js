@@ -40,7 +40,8 @@ export default function (root, opts, lib) {
   const slot = root.querySelector('.crt__slot');
   const text = root.querySelector('.hero-text');
   const notesRoot = root.querySelector('.crt__notes');
-  const notes = notesRoot ? [...notesRoot.children] : [];
+  const notes = notesRoot ? [...notesRoot.children].filter(el => !el.classList.contains('crt__hole')) : [];
+  const hole = root.querySelector('.crt__hole');
   const phoneQ = matchMedia('(max-width: 959px)');
   const smooth = lib.ease.smooth;
 
@@ -150,12 +151,16 @@ export default function (root, opts, lib) {
       const pr = pin.getBoundingClientRect();
       const sr = slot.getBoundingClientRect();
       const phone = phoneQ.matches;
-      const reserve = phone ? 210 : 148;
-      const tw = phone ? Math.min(pr.width - 28, 440) : Math.min(pr.width * 0.42, 620);
-      const maxH = Math.max(150, pr.height - reserve - (phone ? 28 : 64));
-      const th = phone ? Math.min(pr.height * 0.34, 270, maxH) : Math.min(pr.height * 0.56, 520, maxH);
-      const tx = pr.left + (pr.width - tw) / 2;
-      const ty = phone ? pr.top + Math.max(56, pr.height * 0.09) : pr.top + Math.max(68, (pr.height - th - reserve) * 0.46);
+      const hr = !phone && hole ? hole.getBoundingClientRect() : null;
+      let tx, ty, tw, th;
+      if (hr && hr.width > 80 && hr.height > 140) {
+        tx = hr.left; ty = hr.top; tw = hr.width; th = hr.height;
+      } else {
+        tw = Math.min(pr.width - 12, 520);
+        th = Math.max(170, Math.min(pr.height * 0.32, 260));
+        tx = pr.left + (pr.width - tw) / 2;
+        ty = pr.top + 52;
+      }
       const x = sr.left + (tx - sr.left) * focus;
       const y = sr.top + (ty - sr.top) * focus;
       stage.style.left = (x - pr.left) + 'px';
